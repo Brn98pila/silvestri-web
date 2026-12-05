@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Un solo lector del scroll para toda la página: en cada cuadro primero se
+    // miden todas las posiciones y después se aplican todos los cambios, así el
+    // navegador no recalcula el diseño varias veces por cuadro.
+    window.SilvScroll = (function () {
+      var tareas = [], pedido = false;
+      function cuadro() {
+        pedido = false;
+        var datos = tareas.map(function (t) { return t.medir(); });
+        tareas.forEach(function (t, i) { t.aplicar(datos[i]); });
+      }
+      function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(cuadro); } }
+      window.addEventListener('scroll', pedir, { passive: true });
+      window.addEventListener('resize', pedir);
+      window.addEventListener('load', pedir);
+      return { sumar: function (medir, aplicar) { tareas.push({ medir: medir, aplicar: aplicar }); pedir(); }, pedir: pedir };
+    })();
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HL93578WTB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HL93578WTB');
+  </script>
+  <title>Abogado penalista en La Plata, Dolores y Pila | Silvestri Abogados</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,200..400,0..1,0&icon_names=arrow_forward,chat,explore,forum,handshake,near_me,videocam&display=block">
+  <meta name="description" content="Defensa penal y acompañamiento a la familia. Consulta urgente por WhatsApp o videollamada inicial sin cargo. La Plata, Dolores y Pila, Provincia de Buenos Aires.">
+  <link rel="canonical" href="https://www.silvestriabogados.com.ar/">
+  <link rel="alternate" hreflang="es-AR" href="https://www.silvestriabogados.com.ar/">
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="La Plata, Dolores, Pila">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="img/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:title" content="Abogado penalista en La Plata, Dolores y Pila | Silvestri Abogados">
+  <meta property="og:description" content="Defensa penal y acompañamiento a la familia. Consulta urgente por WhatsApp. La Plata, Dolores y Pila (PBA).">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Silvestri Abogados">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.silvestriabogados.com.ar/">
+  <meta property="og:image" content="https://www.silvestriabogados.com.ar/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Silvestri Abogados">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abogado penalista en La Plata, Dolores y Pila | Silvestri Abogados">
+  <meta name="twitter:description" content="Defensa penal y acompañamiento a la familia en La Plata, Dolores y Pila.">
+  <meta name="twitter:image" content="https://www.silvestriabogados.com.ar/img/og.jpg">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.silvestriabogados.com.ar/#web","url":"https://www.silvestriabogados.com.ar/","name":"Silvestri Abogados","inLanguage":"es-AR","publisher":{"@id":"https://www.silvestriabogados.com.ar/#estudio"}},{"@type":"LegalService","@id":"https://www.silvestriabogados.com.ar/#estudio","name":"Silvestri Abogados","alternateName":"Estudio Silvestri","url":"https://www.silvestriabogados.com.ar/","logo":"https://www.silvestriabogados.com.ar/img/favicon-192.png","image":"https://www.silvestriabogados.com.ar/img/og.jpg","description":"Estudio jurídico de defensa penal en la Provincia de Buenos Aires. Asistencia urgente ante detenciones, estudio del expediente, teoría del caso y representación en juicio, con acompañamiento a la familia. Sede en La Plata y oficinas en Dolores y Pila.","telephone":"+5492241464455","email":"contacto@silvestriabogados.com.ar","priceRange":"Consulta inicial sin cargo","knowsLanguage":"es","address":{"@type":"PostalAddress","addressLocality":"La Plata","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-34.9204948,"longitude":-57.9535657},"areaServed":[{"@type":"City","name":"La Plata"},{"@type":"City","name":"Dolores"},{"@type":"City","name":"Pila"},{"@type":"AdministrativeArea","name":"Provincia de Buenos Aires"}],"contactPoint":[{"@type":"ContactPoint","contactType":"consulta urgente por detención","telephone":"+5492241464455","availableLanguage":"es","url":"https://wa.me/5492241464455"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Defensa penal","description":"Defensa técnica en causas penales de la Provincia de Buenos Aires, desde la detención hasta la sentencia o el recurso."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Asistencia urgente ante una detención","description":"Contacto inmediato por WhatsApp cuando una persona fue detenida recientemente."}},{"@type":"Offer","price":"0","priceCurrency":"ARS","itemOffered":{"@type":"Service","name":"Videollamada inicial gratuita","description":"Primera charla de 30 minutos sin cargo para entender la situación y los próximos pasos."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Acompañamiento a la familia del detenido","description":"Grupo de WhatsApp con la familia, explicaciones claras del expediente y reuniones personales cuando el caso lo requiere."}}]},"founder":{"@id":"https://www.silvestriabogados.com.ar/#bruno"},"department":[{"@type":"LegalService","name":"Silvestri Abogados - Oficina Dolores","parentOrganization":{"@id":"https://www.silvestriabogados.com.ar/#estudio"},"telephone":"+5492241464455","address":{"@type":"PostalAddress","addressLocality":"Dolores","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-36.3152317,"longitude":-57.6753107}},{"@type":"LegalService","name":"Silvestri Abogados - Oficina Pila","parentOrganization":{"@id":"https://www.silvestriabogados.com.ar/#estudio"},"telephone":"+5492241464455","address":{"@type":"PostalAddress","addressLocality":"Pila","addressRegion":"Provincia de Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-35.999892,"longitude":-58.1456885}}],"sameAs":["https://www.instagram.com/brunno.abogado/","https://www.tiktok.com/@silvestriabogado","https://www.facebook.com/profile.php?id=100090370984661","https://www.linkedin.com/in/bruno-silvestri-84590821a/"]},{"@type":"Person","@id":"https://www.silvestriabogados.com.ar/#bruno","name":"Bruno Silvestri","jobTitle":"Abogado penalista","worksFor":{"@id":"https://www.silvestriabogados.com.ar/#estudio"},"knowsAbout":["Derecho penal","Proceso penal de la Provincia de Buenos Aires","Excarcelación y eximición de prisión","Teoría del caso","Litigación oral"],"image":"https://www.silvestriabogados.com.ar/img/galeria-2.jpg","sameAs":["https://www.linkedin.com/in/bruno-silvestri-84590821a/","https://www.instagram.com/brunno.abogado/"],"url":"https://www.silvestriabogados.com.ar/bruno-silvestri.html","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Matrícula profesional","name":"Matrícula T° IX F° 42 C.A.D.","recognizedBy":{"@type":"Organization","name":"Colegio de Abogados de Dolores"}}},{"@type":"HowTo","@id":"https://www.silvestriabogados.com.ar/#metodo","name":"Un método pensado para sostener tu caso","description":"Cinco etapas conectadas. Cada una apoya a la siguiente, y ninguna se saltea: así se llega a juicio con la prueba ordenada y la estrategia clara.","step":[{"@type":"HowToStep","position":1,"name":"Videollamada gratuita","text":"Una primera charla sin cargo: escuchamos tu situación, vemos si hay una detención y te decimos qué hacer desde ese momento."},{"@type":"HowToStep","position":2,"name":"Estudio del expediente","text":"Leemos cada foja, pedimos la documentación que falte y detectamos nulidades y prescripciones."},{"@type":"HowToStep","position":3,"name":"Teoría del caso","text":"Definimos qué vamos a probar, con qué prueba y cómo se lo vamos a contar al juez."},{"@type":"HowToStep","position":4,"name":"Asumimos representación","text":"Firmamos el poder y nos presentamos en la causa como tus abogados. Desde ahí, cada escrito y cada audiencia corren por nuestra cuenta."},{"@type":"HowToStep","position":5,"name":"Resolución y seguimiento","text":"Sentencia, acuerdo o recurso. Hacemos cumplir lo resuelto."}]}]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f7f0;
+      --white: #ffffff;
+      --ink: #1d233b;
+      --ink-hover: #141a2e;
+      --muted-num: #8b8e9c;
+      --muted-body: #8f929e;
+      --hero-ground: #141a2e;
+      --panel: #f0efe6;
+      --rule-promise: #dcdbd2;
+      --rule-step: #dcdbd2;
+      --card-dark: #1d233b;
+      --card-body: #b8bccb;
+      --card-border: #343c5a;
+      --photo-step: #dcdbd2;
+      --photo-founder: #dcdbd2;
+      --photo-gallery: #dcdbd2;
+      --photo-booking: #dcdbd2;
+      --footer-bg: #141a2e;
+      --footer-rule: #3a4262;
+      --footer-social: #262e4c;
+      --col-width: min(82.43%, 1187px);
+      --panel-width: min(89.17%, 1284px);
+      --ease-out-long: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out-std: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: var(--col-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.72px;
+      color: var(--ink);
+    }
+
+    .section-heading {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 42px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -0.84px;
+      color: var(--ink);
+    }
+
+    .photo-mono {
+      filter: grayscale(100%) contrast(1.04);
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      transition: filter 700ms ease, scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Fotos: blanco y negro; al pasar el mouse toman color y se agrandan apenas */
+    @media (hover: hover) {
+      .photo-mono:hover {
+        filter: grayscale(0%) contrast(1);
+        scale: 1.05;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-mono { transition: filter 300ms ease; }
+      .photo-mono:hover { scale: 1; }
+    }
+
+    /* ================= HERO & HEADER ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 790px;
+      background-color: var(--hero-ground);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(100%) brightness(0.76) contrast(1.06);
+      transform: scale(1.04);
+      transition: transform 1400ms var(--ease-out-long);
+    }
+
+    body.is-loaded .hero-media img {
+      transform: scale(1);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 20, 38, 0.36) 0%,
+        rgba(15, 20, 38, 0.14) 38%,
+        rgba(15, 20, 38, 0.44) 100%
+      );
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      padding-top: 22px;
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out-std) 900ms;
+    }
+
+    body.is-loaded .site-header {
+      opacity: 1;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+    }
+
+    .brand-monogram {
+      width: auto;
+      height: 46px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 23px;
+      line-height: 23px;
+      font-weight: 400;
+      letter-spacing: -0.58px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: calc(100% - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 174px;
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 56px;
+      line-height: 60px;
+      font-weight: 400;
+      letter-spacing: -1.4px;
+      color: var(--white);
+      max-width: 620px;
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      transition: transform 800ms var(--ease-out-long), opacity 800ms var(--ease-out-long);
+    }
+
+    .hero-line--1 {
+      transition-delay: 300ms;
+    }
+
+    .hero-line--2 {
+      transition-delay: 440ms;
+    }
+
+    body.is-loaded .hero-line {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out-std) 900ms;
+    }
+
+    body.is-loaded .hero-actions {
+      opacity: 1;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--white);
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-hero:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-hero svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 200ms var(--ease-out-std);
+    }
+
+    .btn-hero:hover svg {
+      transform: translateY(3px);
+    }
+
+    /* ================= INTRO ================= */
+    .intro {
+      padding-top: 190px;
+      padding-bottom: 225px;
+      text-align: center;
+    }
+
+    .intro-heading {
+      margin: 65px auto 0;
+      max-width: 760px;
+    }
+
+    .intro-columns {
+      margin: 25px auto 0;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 70px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    /* ================= CHANNEL PANEL ================= */
+    .channels-wrap {
+      padding-bottom: 190px;
+    }
+
+    .channels-panel {
+      width: var(--panel-width);
+      margin: 0 auto;
+      background-color: var(--panel);
+      padding: 92px 78px 88px;
+      text-align: center;
+    }
+
+    .channels-heading {
+      margin-top: 22px;
+    }
+
+    .channels-grid {
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      text-align: left;
+    }
+
+    .channel-card {
+      background-color: var(--white);
+      border-radius: 8px;
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-animate .channel-card {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 600ms var(--ease-out-long), transform 600ms var(--ease-out-long);
+    }
+
+    .js-animate .channel-card:nth-child(2) {
+      transition-delay: 120ms;
+    }
+
+    .js-animate .channel-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .channel-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .channel-body {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 300;
+      color: var(--ink);
+      flex-grow: 1;
+    }
+
+    .channel-body p + p {
+      margin-top: 6px;
+    }
+
+    .btn-brand {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--white);
+      background-color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-brand:hover {
+      background-color: var(--ink-hover);
+      border-color: var(--ink-hover);
+    }
+
+    /* ================= PROMISES ================= */
+    .promises {
+      padding-bottom: 180px;
+    }
+
+    .promises-heading {
+      max-width: 780px;
+    }
+
+    .promises-list {
+      margin-top: 65px;
+      list-style: none;
+    }
+
+    .promise-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 22px;
+      padding: 24px 0;
+    }
+
+    .promise-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-promise);
+      transform-origin: left center;
+    }
+
+    .promise-row:last-child::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-promise);
+      transform-origin: left center;
+    }
+
+    .js-animate .promise-row::before,
+    .js-animate .promise-row:last-child::after {
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-out-long);
+    }
+
+    .js-animate .promise-row.is-visible::before,
+    .js-animate .promise-row.is-visible:last-child::after {
+      transform: scaleX(1);
+    }
+
+    .js-animate .promise-row .promise-num,
+    .js-animate .promise-row .promise-content {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out-std) 180ms;
+    }
+
+    .js-animate .promise-row.is-visible .promise-num,
+    .js-animate .promise-row.is-visible .promise-content {
+      opacity: 1;
+    }
+
+    .promise-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      color: var(--muted-num);
+    }
+
+    .promise-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .promise-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    /* ================= PROCESS ================= */
+    .process {
+      padding-bottom: 170px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 38% 58%;
+      gap: 4%;
+      align-items: start;
+    }
+
+    .process-photo-frame {
+      height: 920px;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--photo-step);
+      position: relative;
+    }
+
+    .process-photo-frame img {
+      width: 100%;
+      height: 112%;
+      margin-top: -6%;
+      will-change: transform;
+    }
+
+    .process-heading {
+      max-width: 590px;
+    }
+
+    .process-lead {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .steps-list {
+      margin-top: 64px;
+      list-style: none;
+    }
+
+    .step-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 18px;
+      padding: 26px 0 34px;
+    }
+
+    .step-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-step);
+      transform-origin: left center;
+    }
+
+    .step-row:last-child::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-step);
+      transform-origin: left center;
+    }
+
+    .js-animate .step-row::before,
+    .js-animate .step-row:last-child::after {
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-out-long);
+    }
+
+    .js-animate .step-row.is-visible::before,
+    .js-animate .step-row.is-visible:last-child::after {
+      transform: scaleX(1);
+    }
+
+    .js-animate .step-row .step-num,
+    .js-animate .step-row .step-content {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-out-std) 180ms;
+    }
+
+    .js-animate .step-row.is-visible .step-num,
+    .js-animate .step-row.is-visible .step-content {
+      opacity: 1;
+    }
+
+    .step-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      color: var(--muted-num);
+    }
+
+    .step-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.18px;
+      color: var(--ink);
+    }
+
+    .step-desc {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 300;
+      color: var(--muted-body);
+    }
+
+    /* ================= PRACTICE ================= */
+    .practice {
+      padding-bottom: 180px;
+    }
+
+    .practice-lead {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .practice-list {
+      margin-top: 64px;
+      list-style: none;
+    }
+
+    .practice-row {
+      position: relative;
+      padding: 26px 0 34px;
+    }
+
+    .practice-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-step);
+    }
+
+    .practice-row:last-child::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-step);
+    }
+
+    .practice-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.18px;
+      color: var(--ink);
+    }
+
+    .practice-desc {
+      margin-top: 8px;
+      max-width: 680px;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ================= ABOUT & GALLERY ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .founder-photo-frame {
+      height: 690px;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--photo-founder);
+    }
+
+    .founder-bio {
+      margin-top: 24px;
+      max-width: 520px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 27px;
+      line-height: 34px;
+      font-weight: 400;
+      letter-spacing: -0.27px;
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      margin-top: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--ink);
+      background-color: transparent;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .gallery {
+      margin-top: 28px;
+      padding-bottom: 170px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-frame {
+      height: 490px;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--photo-gallery);
+    }
+
+    /* ================= BOOKING ================= */
+    .booking {
+      padding-bottom: 190px;
+    }
+
+    .booking-heading {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 40px;
+      line-height: 46px;
+      font-weight: 400;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .booking-stage {
+      margin-top: 44px;
+      position: relative;
+    }
+
+    .reservation-card {
+      position: relative;
+      z-index: 2;
+      width: 680px;
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: var(--card-dark);
+      border-radius: 8px;
+      padding: 46px 44px;
+      text-align: center;
+    }
+
+    .js-animate .reservation-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms var(--ease-out-long) 200ms, transform 700ms var(--ease-out-long) 200ms;
+    }
+
+    .js-animate .booking-stage.is-visible .reservation-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reservation-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .reservation-sub {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 300;
+      color: var(--card-body);
+    }
+
+    .reservation-form {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      background-color: transparent;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--white);
+      outline: none;
+      transition: border-color 180ms ease;
+    }
+
+    .form-field::placeholder {
+      color: rgba(189, 186, 181, 0.65);
+    }
+
+    .form-field:focus {
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .form-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 40px 0 14px;
+      background-color: transparent;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: rgba(189, 186, 181, 0.85);
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .form-select option {
+      background-color: var(--card-dark);
+      color: var(--white);
+    }
+
+    .form-select:focus {
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--card-body);
+      pointer-events: none;
+    }
+
+    .btn-reserve {
+      margin-top: 10px;
+      width: 100%;
+      height: 44px;
+      background-color: transparent;
+      border: 1px solid var(--white);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--white);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-reserve:hover {
+      background-color: var(--white);
+      color: var(--card-dark);
+    }
+
+    .booking-feedback {
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--card-body);
+      min-height: 18px;
+    }
+
+    .booking-photo-frame {
+      margin-top: -190px;
+      height: 780px;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--photo-booking);
+      position: relative;
+      z-index: 1;
+    }
+
+    .js-animate .booking-photo-frame {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 900ms var(--ease-out-long);
+    }
+
+    .js-animate .booking-stage.is-visible .booking-photo-frame {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      width: 100%;
+      background-color: var(--footer-bg);
+      color: var(--paper);
+      padding: 84px 0 34px;
+    }
+
+    .footer-inner {
+      width: var(--col-width);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-top .brand {
+      color: var(--paper);
+    }
+
+    .social-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background-color: var(--footer-social);
+      color: var(--white);
+      transition: background-color 180ms ease;
+    }
+
+    .social-link:hover {
+      background-color: #2a3352;
+    }
+
+    .footer-columns {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      gap: 48px;
+    }
+
+    .footer-label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.72px;
+      color: var(--muted-body);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-item {
+      position: relative;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--footer-rule);
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    .footer-item a {
+      display: block;
+      transition: color 220ms ease;
+    }
+
+    .footer-item a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms var(--ease-out-std);
+    }
+
+    .footer-item a:hover {
+      color: var(--white);
+    }
+
+    .footer-item a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .footer-legal {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--footer-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+
+    /* ================= FLOATING WHATSAPP ================= */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms var(--ease-out-std), background-color 150ms ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+      background-color: var(--ink-hover);
+    }
+
+    .whatsapp-float:active {
+      transform: scale(0.98);
+      transition-duration: 120ms;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      :root {
+        --col-width: 88%;
+        --panel-width: 92%;
+      }
+
+      .hero {
+        height: 640px;
+      }
+
+      .hero-content {
+        padding-bottom: 110px;
+      }
+
+      .hero-title {
+        font-size: 42px;
+        line-height: 46px;
+        letter-spacing: -1px;
+      }
+
+      .section-heading,
+      .booking-heading {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.6px;
+      }
+
+      .intro {
+        padding-top: 120px;
+        padding-bottom: 140px;
+      }
+
+      .intro-columns {
+        gap: 36px;
+      }
+
+      .channels-wrap {
+        padding-bottom: 120px;
+      }
+
+      .channels-panel {
+        padding: 56px 36px;
+      }
+
+      .promises,
+      .process,
+      .practice,
+      .gallery,
+      .booking {
+        padding-bottom: 120px;
+      }
+
+      .process-photo-frame {
+        height: 680px;
+      }
+
+      .about-grid {
+        gap: 40px;
+      }
+
+      .founder-photo-frame {
+        height: 520px;
+      }
+
+      .founder-bio {
+        font-size: 23px;
+        line-height: 30px;
+      }
+
+      .gallery-frame {
+        height: 340px;
+      }
+
+      .reservation-card {
+        width: 420px;
+        padding: 36px 28px;
+      }
+
+      .booking-photo-frame {
+        height: 560px;
+        margin-top: -120px;
+      }
+
+      .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        height: 560px;
+      }
+
+      .hero-content {
+        padding-bottom: 84px;
+      }
+
+      .hero-title {
+        font-size: 36px;
+        line-height: 40px;
+        letter-spacing: -0.8px;
+      }
+
+      .section-heading,
+      .booking-heading {
+        font-size: 28px;
+        line-height: 34px;
+      }
+
+      .intro {
+        padding-top: 88px;
+        padding-bottom: 96px;
+      }
+
+      .intro-heading {
+        margin-top: 32px;
+      }
+
+      .intro-columns,
+      .channels-grid,
+      .process-grid,
+      .about-grid,
+      .gallery-grid,
+      .form-row,
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-columns {
+        gap: 20px;
+      }
+
+      .channels-panel {
+        padding: 44px 20px;
+      }
+
+      .channels-grid {
+        margin-top: 36px;
+        gap: 18px;
+      }
+
+      .channel-card {
+        padding: 28px 24px;
+      }
+
+      .promises-list,
+      .steps-list,
+      .practice-list {
+        margin-top: 40px;
+      }
+
+      .promise-row {
+        grid-template-columns: 40px 1fr;
+        gap: 14px;
+      }
+
+      .process-grid {
+        gap: 32px;
+      }
+
+      .process-photo-frame {
+        height: 440px;
+      }
+
+      .about-grid {
+        gap: 28px;
+      }
+
+      .founder-photo-frame {
+        height: 440px;
+      }
+
+      .gallery-grid {
+        gap: 16px;
+      }
+
+      .gallery-frame {
+        height: 320px;
+      }
+
+      .reservation-card {
+        width: 100%;
+        padding: 32px 22px;
+      }
+
+      .booking-photo-frame {
+        margin-top: 24px;
+        height: 360px;
+      }
+
+      .site-footer {
+        padding: 56px 0 28px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .whatsapp-float {
+        width: 42px;
+        height: 42px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-media img,
+      .site-header,
+      .hero-line,
+      .hero-actions,
+      .js-animate .channel-card,
+      .js-animate .promise-row::before,
+      .js-animate .promise-row:last-child::after,
+      .js-animate .promise-row .promise-num,
+      .js-animate .promise-row .promise-content,
+      .js-animate .step-row::before,
+      .js-animate .step-row:last-child::after,
+      .js-animate .step-row .step-num,
+      .js-animate .step-row .step-content,
+      .js-animate .reservation-card,
+      .js-animate .booking-photo-frame {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+      }
+
+      .btn-brand,
+      .btn-outline,
+      .btn-header,
+      .btn-hero,
+      .btn-reserve,
+      .footer-item a,
+      .whatsapp-float {
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+      }
+    }
+    /* ===== Agregados: piezas del sitio actual ===== */
+    .skip-link { position: absolute; left: 16px; top: -60px; z-index: 1000; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 4px; font-size: 14px; text-decoration: none; transition: top 200ms ease; }
+    .skip-link:focus { top: 16px; }
+
+
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .defensa-media { position: sticky; top: 40px; aspect-ratio: 735 / 551; border-radius: 6px; overflow: hidden; background: #1d233b; cursor: pointer; }
+    .defensa-media video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%) contrast(1.04); transition: filter 700ms ease, scale 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) { .defensa-media:hover video { filter: grayscale(0%); scale: 1.04; } }
+    .defensa-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .practice-grid { grid-template-columns: 1fr; gap: 40px; }
+      .defensa-media { position: relative; top: auto; }
+    }
+    .js-animate .practice-row { opacity: 0; transform: translateY(24px); transition: opacity 900ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .js-animate .practice-row.is-visible { opacity: 1; transform: none; }
+
+    .footer-map { height: 360px; border-radius: 6px; overflow: hidden; margin: 56px 0 64px; background: #0f1430; }
+    .footer-map iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .footer-map iframe.mapa-oscuro { filter: invert(.92) hue-rotate(180deg) grayscale(.6) contrast(.95); }
+    .footer-map .gm-style-iw-d, .footer-map .gm-style-iw-c { color: #1d233b; font-size: 13px; }
+    @media (max-width: 700px) { .footer-map { height: 260px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js-animate .practice-row { opacity: 1; transform: none; transition: none; }
+      .defensa-media video { transition: none; }
+    }
+    /* ===== Encabezado: solo la S ===== */
+    .brand--solo .brand-monogram { height: 74px; }
+    @media (max-width: 700px) { .brand--solo .brand-monogram { height: 58px; } }
+
+    /* ===== Método ===== */
+    .metodo { padding: 40px 0 180px; }
+    .metodo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 88px; align-items: start; }
+    .metodo-aside { position: sticky; top: 48px; display: flex; flex-direction: column; gap: 36px; }
+    .metodo-lead { margin-top: 20px; max-width: 460px; font-size: 14px; line-height: 21px; font-weight: 300; color: var(--ink); }
+    .metodo-card { position: relative; aspect-ratio: 4 / 3.1; border-radius: 6px; overflow: hidden; background: var(--card-dark); color: var(--paper); }
+    .metodo-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.05); opacity: .42; scale: 1.08; transition: scale 1600ms var(--ease-out-long), translate 1600ms var(--ease-out-long); }
+    .metodo-card-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 46, .15) 0%, rgba(20, 26, 46, .85) 100%); }
+    .metodo-counter { position: absolute; left: 32px; bottom: 92px; display: flex; align-items: baseline; gap: 12px; font-family: 'Newsreader', Georgia, serif; }
+    .metodo-num-wrap { display: inline-block; overflow: hidden; height: 1.02em; font-size: 128px; line-height: 1; }
+    .metodo-num { display: inline-block; font-size: 128px; line-height: 1; letter-spacing: -4px; transition: transform 520ms var(--ease-out-long), opacity 520ms ease; }
+    .metodo-num.is-out { transform: translateY(-100%); opacity: 0; transition-duration: 260ms; }
+    .metodo-num.is-in { transform: translateY(100%); opacity: 0; transition: none; }
+    .metodo-of { font-size: 22px; opacity: .55; }
+    .metodo-card-title { position: absolute; left: 32px; right: 32px; bottom: 48px; font-family: 'Newsreader', Georgia, serif; font-size: 24px; line-height: 30px; transition: opacity 400ms ease; }
+    .metodo-card-title.is-swap { opacity: 0; }
+    .metodo-bar { position: absolute; left: 32px; right: 32px; bottom: 28px; height: 1px; background: rgba(248, 247, 240, .22); }
+    .metodo-bar span { display: block; height: 100%; width: 20%; background: var(--paper); transition: width 700ms var(--ease-out-long); }
+
+    .metodo-steps { position: relative; padding-left: 0; }
+    .mt-rail { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 1px; background: var(--rule-step); }
+    .mt-rail-fill { position: absolute; inset: 0 0 auto 0; height: 100%; background: var(--ink); transform-origin: top; transform: scaleY(0); }
+    .mt-list { list-style: none; }
+    .mt-step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 28px; min-height: clamp(240px, 42vh, 420px); padding-bottom: 40px; }
+    .mt-step:last-child { min-height: 0; padding-bottom: 0; }
+    .mt-dot { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; letter-spacing: .5px; color: var(--muted-num); background: var(--paper); border: 1px solid var(--rule-step); transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease, scale 500ms var(--ease-out-long); }
+    .mt-text { padding-top: 8px; opacity: .32; transform: translateX(-6px); transition: opacity 600ms ease, transform 700ms var(--ease-out-long); }
+    .mt-title { font-family: 'Newsreader', Georgia, serif; font-size: 30px; line-height: 36px; font-weight: 400; color: var(--ink); }
+    .mt-desc { margin-top: 12px; max-width: 470px; font-size: 15px; line-height: 23px; font-weight: 300; color: var(--ink); }
+    .mt-step.is-reached .mt-dot { border-color: var(--ink); color: var(--ink); }
+    .mt-step.is-current .mt-dot { background: var(--ink); color: var(--paper); border-color: var(--ink); scale: 1.08; }
+    .mt-step.is-reached .mt-text { opacity: .55; transform: none; }
+    .mt-step.is-current .mt-text { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .metodo-grid { grid-template-columns: 1fr; gap: 40px; }
+      .metodo-aside { position: relative; top: auto; }
+      .metodo-card { display: none; }
+      .mt-step { min-height: 0; padding-bottom: 48px; gap: 20px; }
+      .mt-title { font-size: 24px; line-height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mt-text { opacity: 1; transform: none; transition: none; }
+      .metodo-num, .metodo-card-title, .metodo-bar span, .metodo-card-img { transition: none; }
+    }
+    .footer-logo { display: block; height: 44px; width: auto; }
+    @media (max-width: 700px) { .footer-logo { height: 36px; } }
+    /* ===== Animación general ===== */
+    /* Portada: la foto respira lentamente y se desplaza con el scroll */
+    @keyframes heroDrift { from { scale: 1; } to { scale: 1.07; } }
+    body.is-loaded .hero-media img { animation: heroDrift 24s ease-in-out 1.4s infinite alternate; }
+    .hero-media img { will-change: transform, translate; }
+    .scroll-cue { position: absolute; left: 50%; bottom: 28px; z-index: 2; width: 1px; height: 56px; background: rgba(248, 247, 240, .22); overflow: hidden; opacity: 0; transition: opacity 600ms ease 1600ms; }
+    body.is-loaded .scroll-cue { opacity: 1; }
+    .scroll-cue span { position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--paper); animation: cue 2.2s cubic-bezier(.65,0,.35,1) infinite; }
+    @keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(250%); } }
+
+    /* Textos: suben y aparecen al entrar en pantalla */
+    html.rv-on .rv { opacity: 0; transform: translateY(34px); transition: opacity 1000ms ease var(--rv-d, 0ms), transform 1200ms var(--ease-out-long) var(--rv-d, 0ms); }
+    html.rv-on .rv.is-in { opacity: 1; transform: none; }
+
+    /* Botones */
+    .btn-brand, .btn-outline, .btn-hero, .btn-header { transition: transform 300ms var(--ease-out-long), background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+    .btn-brand:hover, .btn-hero:hover, .btn-header:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(20, 26, 46, .55); }
+    .btn-outline:hover { background-color: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-2px); }
+
+    /* WhatsApp flotante: pulso suave */
+    .whatsapp-float { isolation: isolate; }
+    .whatsapp-float::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); z-index: -1; animation: waPulse 3.2s ease-out 3s infinite; }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: .45; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.is-loaded .hero-media img, .scroll-cue span, .whatsapp-float::after { animation: none; }
+      html.rv-on .rv { opacity: 1; transform: none; transition: none; }
+    }
+    /* ===== Material Design (sobrio) ===== */
+    .m-icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; }
+    .m-tonal { width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; background: rgba(29, 35, 59, .07); color: var(--ink); transition: background-color 400ms cubic-bezier(.2,0,0,1), color 400ms cubic-bezier(.2,0,0,1), font-variation-settings 400ms ease, scale 500ms cubic-bezier(.05,.7,.1,1); }
+
+    /* Ripple (onda al tocar) */
+    .btn-brand, .btn-outline, .btn-hero, .btn-header { position: relative; }
+    .ripple-host { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+    .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .22; transform: scale(0); animation: ripple 650ms cubic-bezier(.2,0,0,1) forwards; }
+    @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+    /* Bloque 2 */
+    .intro-heading .w { color: rgba(29, 35, 59, .16); transition: color 450ms ease; }
+    .intro-heading .w.on { color: var(--ink); }
+    .intro-rule { display: block; width: 120px; height: 1px; margin: 34px auto 0; background: var(--ink); transform: scaleX(0); transition: transform 1400ms cubic-bezier(.2,0,0,1) 200ms; }
+    .intro-rule.is-in { transform: scaleX(1); }
+    .intro-col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .intro-col .m-tonal { scale: .4; opacity: 0; transition: scale 700ms cubic-bezier(.05,.7,.1,1) var(--rv-d, 0ms), opacity 500ms ease var(--rv-d, 0ms), background-color 400ms ease, color 400ms ease; }
+    .intro-col.is-in .m-tonal { scale: 1; opacity: 1; }
+    .intro-col:hover .m-tonal { background: var(--ink); color: var(--paper); }
+
+    /* Canales: elevación */
+    .channel-card { box-shadow: 0 1px 2px rgba(20, 26, 46, .06), 0 1px 3px 1px rgba(20, 26, 46, .04); }
+    .js-animate .channel-card { transition: opacity 600ms var(--ease-out-long), transform 600ms var(--ease-out-long), translate 450ms cubic-bezier(.2,0,0,1), box-shadow 450ms cubic-bezier(.2,0,0,1); }
+    .channel-card:hover { translate: 0 -6px; box-shadow: 0 12px 28px -6px rgba(20, 26, 46, .16), 0 4px 10px rgba(20, 26, 46, .06); }
+    .channel-icon { margin-bottom: 22px; }
+    .channel-card:hover .channel-icon { background: var(--ink); color: var(--paper); font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+
+    /* Bloque 4 */
+    .promise-row { grid-template-columns: 56px 1fr 32px; align-items: center; transition: translate 450ms cubic-bezier(.2,0,0,1); }
+    .promise-icon { scale: .4; opacity: 0; }
+    .promise-row.is-visible .promise-icon, html:not(.js-animate) .promise-icon { scale: 1; opacity: 1; transition: scale 700ms cubic-bezier(.05,.7,.1,1) 250ms, opacity 500ms ease 250ms, background-color 400ms ease, color 400ms ease, font-variation-settings 400ms ease; }
+    .promise-arrow { color: var(--ink); opacity: 0; translate: -12px 0; transition: opacity 350ms ease, translate 450ms cubic-bezier(.2,0,0,1); }
+    .promise-row:hover .promise-icon { background: var(--ink); color: var(--paper); font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .promise-row:hover .promise-arrow { opacity: 1; translate: 0 0; }
+    .promise-row:hover .promise-title { translate: 4px 0; }
+    .promise-title { transition: translate 450ms cubic-bezier(.2,0,0,1); }
+    @media (max-width: 700px) {
+      .promise-row { grid-template-columns: 44px 1fr; gap: 14px; }
+      .promise-icon { width: 38px; height: 38px; font-size: 19px; }
+      .promise-arrow { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ripple { display: none; }
+      .intro-heading .w { color: var(--ink); transition: none; }
+      .intro-rule { transform: none; transition: none; }
+      .intro-col .m-tonal, .promise-icon { scale: 1; opacity: 1; transition: none; }
+    }
+    /* ===== Agenda (nuevo estilo) ===== */
+    .bk-eyebrow { text-align: center; }
+    .booking-heading { text-align: center; }
+    .bk { max-width: 920px; margin: 44px auto 0; background: var(--white); border-radius: 12px; padding: 40px 48px 36px; box-shadow: 0 1px 2px rgba(20, 26, 46, .06), 0 10px 30px -12px rgba(20, 26, 46, .14); overflow: hidden; }
+    .bk-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .bk-steps li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted-body); transition: color 400ms ease; }
+    .bk-steps li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; border: 1px solid var(--rule-step); background: var(--paper); transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease, scale 500ms cubic-bezier(.05,.7,.1,1); }
+    .bk-steps li em { font-style: normal; }
+    .bk-steps li.is-done, .bk-steps li.is-current { color: var(--ink); }
+    .bk-steps li.is-done span { border-color: var(--ink); }
+    .bk-steps li.is-current span { background: var(--ink); color: var(--paper); border-color: var(--ink); scale: 1.08; }
+    .bk-progress { height: 2px; margin: 18px 0 34px; background: var(--rule-step); border-radius: 2px; overflow: hidden; }
+    .bk-progress span { display: block; height: 100%; width: 25%; background: var(--ink); transition: width 600ms cubic-bezier(.2,0,0,1); }
+
+    .bk-viewport { position: relative; }
+    .bk-panel { display: none; }
+    .bk-panel.is-active { display: block; animation: bkIn 520ms cubic-bezier(.05,.7,.1,1) both; }
+    .bk-panel.is-active.from-left { animation-name: bkInLeft; }
+    @keyframes bkIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes bkInLeft { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+    .bk-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 34px; font-weight: 400; color: var(--ink); }
+    .bk-sub { margin-top: 8px; font-size: 14px; line-height: 21px; font-weight: 300; color: var(--ink); }
+    .bk-sub a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    .bk-option { margin-top: 24px; width: 100%; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 18px; padding: 18px 20px; text-align: left; background: var(--white); border: 1px solid var(--rule-step); border-radius: 10px; cursor: pointer; font: inherit; color: var(--ink); transition: border-color 300ms ease, box-shadow 300ms ease, translate 300ms cubic-bezier(.2,0,0,1); }
+    .bk-option:hover { translate: 0 -2px; box-shadow: 0 8px 20px -10px rgba(20, 26, 46, .25); }
+    .bk-option.is-selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .bk-option.is-selected .m-tonal { background: var(--ink); color: var(--paper); }
+    .bk-option-text strong { display: block; font-family: 'Newsreader', Georgia, serif; font-size: 19px; font-weight: 400; }
+    .bk-option-text small { display: block; margin-top: 2px; font-size: 13px; font-weight: 300; }
+    .bk-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; background: rgba(29, 35, 59, .07); font-size: 12.5px; }
+    .bk-chip .m-icon { font-size: 17px; }
+
+    .bk-actions { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .bk-actions .btn-brand { margin-top: 0; gap: 8px; }
+    .bk-actions .btn-brand .m-icon { font-size: 18px; }
+    .btn-brand[disabled] { opacity: .35; pointer-events: none; }
+    .bk-back { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 4px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; border-radius: 6px; }
+    .bk-back .m-icon { font-size: 18px; transition: translate 300ms cubic-bezier(.2,0,0,1); }
+    .bk-back:hover .m-icon { translate: -3px 0; }
+
+    .bk-dt { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; }
+    .bk-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .bk-cal-head strong { font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 400; color: var(--ink); text-transform: capitalize; }
+    .bk-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color 250ms ease; }
+    .bk-icon-btn:hover { background: rgba(29, 35, 59, .07); }
+    .bk-icon-btn[disabled] { opacity: .25; pointer-events: none; }
+    .bk-dow, .bk-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .bk-dow span { font-size: 11px; letter-spacing: .5px; color: var(--muted-body); padding-bottom: 6px; }
+    .bk-day { width: 100%; max-width: 40px; justify-self: center; aspect-ratio: 1; border-radius: 50%; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; transition: background-color 250ms ease, color 250ms ease, scale 400ms cubic-bezier(.05,.7,.1,1); }
+    .bk-day:hover { background: rgba(29, 35, 59, .08); }
+    .bk-day[disabled] { color: rgba(29, 35, 59, .22); pointer-events: none; }
+    .bk-day.is-today { box-shadow: inset 0 0 0 1px rgba(29, 35, 59, .3); }
+    .bk-day.is-selected { background: var(--ink); color: var(--paper); scale: 1.06; }
+    .bk-times-title { font-family: 'Newsreader', Georgia, serif; font-size: 19px; color: var(--ink); }
+    .bk-times-title::first-letter { text-transform: uppercase; }
+    .bk-tz { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted-body); }
+    .bk-tz .m-icon { font-size: 16px; }
+    .bk-slots { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 286px; overflow-y: auto; padding-right: 4px; }
+    .bk-slot { height: 40px; border-radius: 8px; border: 1px solid var(--rule-step); background: var(--white); font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; opacity: 0; translate: 0 8px; animation: bkSlot 420ms cubic-bezier(.05,.7,.1,1) forwards; transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease; }
+    @keyframes bkSlot { to { opacity: 1; translate: 0 0; } }
+    .bk-slot:hover { border-color: var(--ink); }
+    .bk-slot.is-selected { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .bk-empty { grid-column: 1 / -1; font-size: 13px; font-weight: 300; color: var(--muted-body); }
+
+    .bk-summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 10px; background: rgba(29, 35, 59, .05); font-size: 14px; color: var(--ink); }
+    .bk-summary span:last-child::first-letter { text-transform: uppercase; }
+    .bk-form { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bk-field { position: relative; display: block; }
+    .bk-field--area, .bk-error, .bk-form .bk-actions { grid-column: 1 / -1; }
+    .bk-field input, .bk-field textarea { width: 100%; padding: 22px 14px 8px; border: 1px solid var(--rule-step); border-radius: 8px; background: var(--white); font: inherit; font-size: 14.5px; color: var(--ink); outline: none; resize: vertical; transition: border-color 250ms ease, box-shadow 250ms ease; }
+    .bk-field textarea { padding-top: 26px; }
+    .bk-field span { position: absolute; left: 15px; top: 16px; font-size: 14px; font-weight: 300; color: var(--muted-body); pointer-events: none; transform-origin: left top; transition: transform 250ms cubic-bezier(.2,0,0,1), color 250ms ease; }
+    .bk-field input:focus, .bk-field textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .bk-field input:focus + span, .bk-field input:not(:placeholder-shown) + span,
+    .bk-field textarea:focus + span, .bk-field textarea:not(:placeholder-shown) + span { transform: translateY(-9px) scale(.78); color: var(--ink); }
+    .bk-field.is-invalid input { border-color: #a3343a; box-shadow: inset 0 0 0 1px #a3343a; }
+    .bk-error { min-height: 18px; font-size: 13px; color: #a3343a; }
+
+    .bk-done { text-align: center; padding: 10px 0 6px; }
+    .bk-done .bk-sub { max-width: 460px; margin-left: auto; margin-right: auto; }
+    .bk-check { width: 64px; height: 64px; margin: 0 auto 18px; display: block; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-check circle { stroke-dasharray: 151; stroke-dashoffset: 151; }
+    .bk-check path { stroke-dasharray: 36; stroke-dashoffset: 36; }
+    .bk-panel.is-active .bk-check circle { animation: bkDraw 700ms cubic-bezier(.65,0,.35,1) 150ms forwards; }
+    .bk-panel.is-active .bk-check path { animation: bkDraw 450ms cubic-bezier(.65,0,.35,1) 750ms forwards; }
+    @keyframes bkDraw { to { stroke-dashoffset: 0; } }
+    .bk-restart { margin-top: 18px; text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .bk { padding: 28px 18px 24px; border-radius: 10px; }
+      .bk-steps li em { display: none; }
+      .bk-steps { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+      .bk-dt { grid-template-columns: 1fr; gap: 28px; }
+      .bk-form { grid-template-columns: 1fr; }
+      .bk-option { grid-template-columns: 40px 1fr; }
+      .bk-chip { grid-column: 2; justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bk-panel.is-active, .bk-slot { animation: none; opacity: 1; translate: 0 0; }
+      .bk-check circle, .bk-check path { stroke-dashoffset: 0; animation: none !important; }
+    }
+    /* ===== Ajustes de revisión ===== */
+    .section-heading, .booking-heading, .bk-title, .mt-title, .hero-title { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .hero a:focus-visible, .site-footer a:focus-visible { outline-color: var(--paper); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-hero--primary { background-color: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .btn-hero--primary:hover { background-color: var(--white); }
+    .btn-hero .m-icon { font-size: 18px; }
+    @media (max-width: 700px) {
+      .scroll-cue { display: none; }
+      .hero-actions .btn-hero { width: 100%; justify-content: center; }
+      .promise-row { grid-template-columns: 44px 1fr; }
+      .promise-num { display: none; }
+    }
+    /* ===== Galería: la banda del sitio original, en azul marino ===== */
+    .galeria-wrap { background: var(--card-dark); margin-bottom: 170px; }
+    .galeria { display: flex; gap: 12px; padding: 12px; aspect-ratio: 1 / .5056; }
+    .galeria img { flex: 1; min-width: 0; width: 33.33%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.04); transition: filter .4s ease, transform .4s ease; }
+    @media (hover: hover) {
+      .galeria:hover img { filter: grayscale(100%) brightness(.8); }
+      .galeria img:hover { filter: grayscale(0%) brightness(1); transform: scale(1.02); }
+    }
+    @media (max-width: 700px) {
+      /* Como en el sitio original: en celular, solo el retrato dentro de la banda */
+      .galeria-wrap { margin-bottom: 110px; padding: 6.41vw 3.85vw 5.64vw; }
+      .galeria { display: block; padding: 0; aspect-ratio: auto; }
+      .galeria img:not(:nth-child(2)) { display: none; }
+      .galeria img:nth-child(2) { width: 100%; height: auto; aspect-ratio: 361 / 625; object-fit: cover; object-position: 50% 50%; }
+      .galeria img, .galeria:hover img, .galeria img:hover { filter: none; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .galeria img { transition: filter .2s ease; } .galeria img:hover { transform: none; } }
+    /* Alternancia: método (imagen a la izquierda) / defensa (imagen a la derecha) */
+    @media (max-width: 900px) { .defensa-media { order: -1; } }
+    /* ===== Celular: cada sección ocupa una pantalla (scroll libre, sin saltos) ===== */
+    @media (max-width: 700px) {
+      .hero { height: 100svh; min-height: 560px; }
+      .hero-content { padding-bottom: 72px; }
+
+      .intro, .channels-wrap, .promises, .practice, .booking {
+        min-height: 100svh; margin: 0; padding: 48px 0;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .intro > .container, .promises > .container, .practice > .container, .booking > .container { width: var(--col-width); margin: 0 auto; }
+      .intro-heading { margin-top: 28px; }
+      .channels-wrap { padding: 20px 0; }
+      .channels-panel { padding: 36px 18px; }
+      .channel-card { padding: 26px 22px; }
+      .channel-icon { margin-bottom: 14px; }
+
+      /* Defensa: video más bajo para que entre todo */
+      .practice-grid { gap: 24px; }
+      .defensa-media { aspect-ratio: 16 / 9; }
+      .practice-list { margin-top: 20px; }
+      .practice-row { padding: 14px 0 16px; }
+
+
+      /* Método: línea de tiempo normal; cada etapa se enciende al pasar por el centro */
+      .metodo { padding: 72px 0 96px; margin: 0; }
+      .metodo-grid { gap: 32px; }
+      .mt-step { padding-bottom: 36px; gap: 16px; grid-template-columns: 40px 1fr; }
+      .mt-step:last-child { padding-bottom: 0; }
+      .mt-dot { width: 40px; height: 40px; }
+      .mt-rail { left: 19px; top: 20px; bottom: 20px; }
+      .mt-text { padding-top: 7px; opacity: .4; }
+      .mt-title { font-size: 21px; line-height: 27px; }
+      .mt-desc { margin-top: 8px; font-size: 14px; line-height: 21px; }
+
+      .booking { padding: 40px 0; }
+      .bk { margin-top: 24px; }
+      .footer-map { display: none; }
+      .site-footer { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    }
+    /* ===== Más movimiento, sobrio: entrada de imágenes, video y galería ===== */
+    html.rv-on .rv-m { opacity: 0; transform: translateY(40px); transition: opacity 1100ms ease, transform 1400ms var(--ease-out-long); }
+    html.rv-on .rv-m.is-in { opacity: 1; transform: none; }
+    html.rv-on .defensa-media.rv-m video { scale: 1.12; }
+    html.rv-on .defensa-media.rv-m.is-in video { scale: 1; transition: filter 700ms ease, scale 2200ms var(--ease-out-long); }
+    @media (hover: hover) { html.rv-on .defensa-media.rv-m.is-in:hover video { scale: 1.04; transition: filter 700ms ease, scale 700ms cubic-bezier(0.22, 1, 0.36, 1); } }
+    html.rv-on .galeria-wrap { position: relative; background: transparent; }
+    html.rv-on .galeria-wrap::before { content: ''; position: absolute; inset: 0; background: var(--card-dark); transform: scaleX(.9); opacity: 0; transition: transform 1400ms var(--ease-out-long), opacity 900ms ease; }
+    html.rv-on .galeria-wrap.is-in::before { transform: none; opacity: 1; }
+    html.rv-on .galeria { position: relative; }
+    html.rv-on .galeria img.rv-g { opacity: 0; translate: 0 36px; transition: opacity 1000ms ease var(--rv-d, 0ms), translate 1300ms var(--ease-out-long) var(--rv-d, 0ms), filter .4s ease, transform .4s ease; }
+    html.rv-on .galeria img.rv-g.is-in { opacity: 1; translate: 0 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html.rv-on .rv-m, html.rv-on .galeria img.rv-g { opacity: 1; transform: none; translate: none; transition: none; }
+      html.rv-on .defensa-media.rv-m video { scale: 1; }
+      html.rv-on .galeria-wrap::before { transform: none; opacity: 1; transition: none; }
+    }
+    /* ===== Celular: lo que en PC pasa con el mouse, acá pasa al llegar al centro de la pantalla ===== */
+    .practice-title { transition: translate 600ms cubic-bezier(.2,0,0,1), color 400ms ease; }
+    .practice-row::before { transition: background-color 600ms ease; }
+    @media (hover: none) {
+      .intro-col.en-foco .m-tonal { background: var(--ink); color: var(--paper); }
+      .channel-card.en-foco { translate: 0 -4px; box-shadow: 0 12px 28px -6px rgba(20, 26, 46, .16), 0 4px 10px rgba(20, 26, 46, .06); }
+      .channel-card.en-foco .channel-icon { background: var(--ink); color: var(--paper); font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+      .promise-row.en-foco .promise-icon { background: var(--ink); color: var(--paper); font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+      .promise-row.en-foco .promise-title { translate: 4px 0; }
+      .practice-row.en-foco::before { background-color: var(--ink); }
+      .practice-row.en-foco .practice-title { translate: 6px 0; }
+      .defensa-media.en-foco video { filter: grayscale(0%) contrast(1); }
+    }
+    /* Portada en celular: encuadre sobre el teléfono y la mano (como en el sitio original) */
+    @media (max-width: 900px) { .hero-media img { object-position: 88% 40%; transform-origin: 88% 40%; } }
+    /* Agenda: Tymeslot embebido */
+    .agenda-embed { max-width: 820px; margin: 44px auto 0; }
+    #tymeslot-booking { min-height: 640px; }
+    @media (max-width: 700px) { .agenda-embed { margin-top: 28px; } #tymeslot-booking { min-height: 560px; } }
+    /* ===== Transiciones entre secciones (escritorio, ligadas al scroll) =====
+       La sección que se va retrocede apenas (se achica, sube y se apaga) mientras
+       entra la siguiente. La portada además se recorta en tarjeta al irse.
+       Solo navegadores con animaciones por scroll; en el resto no pasa nada. */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .hero {
+          animation: heroSale linear both;
+          animation-timeline: view();
+          animation-range: exit 0% exit 100%;
+          transform-origin: 50% 100%;
+          overflow: hidden;
+        }
+        @keyframes heroSale {
+          to { transform: scale(.92) translateY(-40px); border-radius: 0 0 28px 28px; filter: brightness(.7); }
+        }
+      }
+      @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+        main > section:not(#agenda) {
+          animation: seccionSale linear both;
+          animation-timeline: view();
+          animation-range: exit 40% exit 100%;
+          transform-origin: 50% 0%;
+        }
+        @keyframes seccionSale {
+          to { transform: scale(.965) translateY(-40px); opacity: .3; }
+        }
+        main > section.galeria-wrap { animation-name: bandaSale; }
+        @keyframes bandaSale {
+          to { transform: scale(.94); opacity: .3; }
+        }
+      }
+    }
+    /* ===== Barra compacta: píldora flotante que aparece al subir ===== */
+    .mini-bar { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; display: flex; justify-content: center; pointer-events: none; }
+    .mini-pill { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(29, 35, 59, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 34px -14px rgba(20, 26, 46, .55), 0 2px 6px rgba(20, 26, 46, .18); opacity: 0; transform: translateY(-140%) scale(.96); transition: transform 600ms cubic-bezier(.2, 0, 0, 1), opacity 400ms ease; }
+    .mini-bar.is-on .mini-pill { opacity: 1; transform: none; }
+    .mini-logo { display: grid; place-items: center; padding-right: 4px; }
+    .mini-logo img { display: block; height: 30px; width: auto; }
+    .mini-sep { width: 1px; height: 22px; margin: 0 8px 0 6px; background: rgba(248, 247, 240, .22); }
+    .mini-link, .mini-wa { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 13px; white-space: nowrap; transition: background-color 300ms ease, color 300ms ease; }
+    .mini-link { color: var(--paper); }
+    .mini-link:hover { background: rgba(248, 247, 240, .1); }
+    .mini-wa { background: var(--paper); color: var(--ink); }
+    .mini-wa:hover { background: #fff; }
+    .mini-pill .t-s { display: none; }
+    @media (max-width: 700px) {
+      .mini-bar { top: 10px; padding: 0 12px; }
+      .mini-pill { padding-left: 14px; gap: 2px; }
+      .mini-logo img { height: 26px; }
+      .mini-sep { margin: 0 6px 0 4px; }
+      .mini-link, .mini-wa { padding: 0 12px; height: 36px; font-size: 12.5px; }
+      .mini-pill .t-l { display: none; }
+      .mini-pill .t-s { display: inline; }
+    }
+
+    /* ===== Indicador de sección (solo escritorio, sin textos) ===== */
+    .sec-nav { position: fixed; right: 26px; top: 50%; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity 500ms ease; }
+    .sec-nav.is-on { opacity: 1; pointer-events: auto; }
+    .sec-nav a { display: block; padding: 6px 0 6px 12px; }
+    .sec-nav a span { display: block; width: 14px; height: 1.5px; border-radius: 2px; background: rgba(29, 35, 59, .28); transition: width 500ms cubic-bezier(.2, 0, 0, 1), background-color 400ms ease; }
+    .sec-nav a:hover span { width: 22px; background: rgba(29, 35, 59, .6); }
+    .sec-nav a.is-active span { width: 30px; background: var(--ink); }
+    .sec-nav.sobre-oscuro a span { background: rgba(248, 247, 240, .35); }
+    .sec-nav.sobre-oscuro a.is-active span { background: var(--paper); }
+    .sec-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+    @media (max-width: 1100px) { .sec-nav { display: none; } }
+
+    /* ===== Fondo que cambia de tono según la sección ===== */
+    html, body { transition: background-color 1200ms ease; }
+    html.tono-calido, html.tono-calido body { background-color: #f1eee3; }
+    :root { --fondo: var(--paper); }
+    html.tono-calido { --fondo: #f1eee3; }
+    .mt-dot { background-color: var(--fondo); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mini-bar, .sec-nav, .sec-nav a span, html, body { transition: none; }
+    }
+    /* ===== Correcciones de la auditoría ===== */
+    /* Píldora e indicador ocultos: fuera del foco del teclado */
+    .mini-pill { visibility: hidden; transition: transform 600ms cubic-bezier(.2, 0, 0, 1), opacity 400ms ease, visibility 0s linear 600ms; }
+    .mini-bar.is-on .mini-pill { visibility: visible; transition: transform 600ms cubic-bezier(.2, 0, 0, 1), opacity 400ms ease, visibility 0s; }
+    .sec-nav { visibility: hidden; transition: opacity 500ms ease, visibility 0s linear 500ms; }
+    .sec-nav.is-on { visibility: visible; transition: opacity 500ms ease, visibility 0s; }
+    /* Al saltar a una sección, el título no queda debajo de la píldora */
+    main > section { scroll-margin-top: 84px; }
+    /* Método: las etapas que faltan se leen igual */
+    .mt-text { opacity: .5; }
+    .mt-step.is-reached .mt-text { opacity: .72; }
+    .mt-step.is-current .mt-text { opacity: 1; }
+    /* Sin JS, el separador y los íconos del bloque 2 se ven igual */
+    html:not(.rv-on) .intro-rule { transform: scaleX(1); }
+    html:not(.rv-on) .intro-col .m-tonal { scale: 1; opacity: 1; }
+    /* Foco visible del botón flotante sobre el pie oscuro */
+    .whatsapp-float:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; box-shadow: 0 0 0 5px var(--ink); }
+    .hero-media img { will-change: transform, translate, scale; }
+    @media (prefers-reduced-motion: reduce) {
+      .mini-pill { transition: none; }
+      .mt-text, .mt-step.is-reached .mt-text { opacity: 1; }
+      .btn-brand:hover, .btn-hero:hover, .btn-header:hover, .btn-outline:hover { transform: none; }
+    }
+    /* ===== Correcciones de la revisión visual ===== */
+    .footer-links a[href^="https://wa.me"], .footer-links a[href^="mailto:"] { white-space: nowrap; }
+    .defensa-media video { object-position: 50% 30%; }
+    @media (min-width: 701px) and (max-width: 1024px) and (orientation: portrait) { .hero { height: 100svh; } }
+    @media (max-width: 700px) {
+      .galeria-wrap { margin-bottom: 0; }
+      .site-footer { padding-bottom: 88px; }
+      .social-link { width: 44px; height: 44px; }
+      .footer-links a { display: inline-block; padding: 6px 0; margin: -6px 0; }
+      .btn-brand, .btn-header { min-height: 44px; }
+    }
+  </style>
+  <link rel="stylesheet" href="intro.css">
+  <script>try{if(!sessionStorage.getItem('si-intro-visto')){document.documentElement.classList.add('si-pre','si-lock');setTimeout(function(){if(!document.getElementById('si-intro')&&document.documentElement.classList.contains('si-lock')){document.documentElement.classList.remove('si-pre','si-lock');window.dispatchEvent(new Event('silvestri:intro-fin'))}},6000)}}catch(e){}</script>
+  <script src="intro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <!-- 1 & 2. HEADER + HERO -->
+  <section class="hero" aria-label="Inicio">
+    <div class="hero-media">
+      <img
+        src="img/hero.jpg"
+        data-img="0"
+        alt="Fotografía en blanco y negro de una mano levantando un teléfono fijo de noche junto a una lámpara en una mesa de luz"
+      >
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand brand--solo" aria-label="Silvestri Abogados">
+          <img class="brand-monogram" src="img/isologo.png" alt="" aria-hidden="true">
+        </a>
+        <a href="#canales" class="btn-header">Contacto</a>
+      </div>
+    </header>
+
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        <span class="hero-line-mask"><span class="hero-line hero-line--1">Nadie espera</span></span>
+        <span class="hero-line-mask"><span class="hero-line hero-line--2">recibir el llamado de un hijo en prisión</span></span>
+      </h1>
+      <div class="hero-actions">
+        <a href="https://wa.me/5492241464455" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero--primary">
+          <span class="m-icon" aria-hidden="true">chat</span>
+          <span>Hablar por WhatsApp</span>
+        </a>
+        <a href="#agenda" class="btn-hero">
+          <span>Agendar videollamada</span>
+        </a>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><span></span></span>
+  </section>
+
+  <!-- Barra compacta: píldora flotante que aparece al subir -->
+  <div class="mini-bar" id="miniBar">
+    <div class="mini-pill">
+      <a href="#" class="mini-logo" aria-label="Volver al inicio"><img src="img/isologo.png" alt="" aria-hidden="true"></a>
+      <span class="mini-sep" aria-hidden="true"></span>
+      <a href="#agenda" class="mini-link"><span class="t-l">Agendar videollamada</span><span class="t-s">Agendar</span></a>
+      <a href="https://wa.me/5492241464455" target="_blank" rel="noopener noreferrer" class="mini-wa"><span class="t-l">Hablar por WhatsApp</span><span class="t-s">WhatsApp</span></a>
+    </div>
+  </div>
+
+  <!-- Indicador de sección (escritorio) -->
+  <nav class="sec-nav" id="secNav" aria-label="Secciones de la página"></nav>
+
+  <main id="contenido">
+    <!-- 3A. INTRO -->
+    <section class="intro" id="acompanamiento" aria-labelledby="intro-title">
+      <div class="container">
+        <p class="eyebrow">ESTAMOS PARA ACOMPAÑARTE</p>
+        <h2 id="intro-title" class="section-heading intro-heading">
+          Cuando atravesás una situación legal, es normal no saber qué hacer primero
+        </h2>
+        <span class="intro-rule rv-x" aria-hidden="true"></span>
+        <div class="intro-columns">
+          <div class="intro-col rv-x">
+            <span class="m-icon m-tonal" aria-hidden="true">near_me</span>
+            <p>Por eso, queremos que acá encuentres una orientación clara y un próximo paso concreto.</p>
+          </div>
+          <div class="intro-col rv-x" style="--rv-d: 140ms;">
+            <span class="m-icon m-tonal" aria-hidden="true">chat</span>
+            <p>Primero, contanos qué está pasando. A partir de eso, te indicamos la mejor forma de avanzar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. CHANNEL PANEL -->
+    <section class="channels-wrap" id="canales" aria-labelledby="channels-title">
+      <div class="channels-panel">
+        <p class="eyebrow">CANALES</p>
+        <h2 id="channels-title" class="section-heading channels-heading">
+          Elegí el canal según la urgencia.
+        </h2>
+        <div class="channels-grid">
+          <article class="channel-card" data-reveal>
+            <span class="m-icon m-tonal channel-icon" aria-hidden="true">chat</span>
+            <h3 class="channel-title">Consulta urgente</h3>
+            <div class="channel-body">
+              <p>Si una persona fue detenida recientemente y necesitás asistencia inmediata, contactanos por WhatsApp.</p>
+            </div>
+            <a href="https://wa.me/5492241464455" target="_blank" rel="noopener noreferrer" class="btn-brand">Hablar por WhatsApp</a>
+          </article>
+
+          <article class="channel-card" data-reveal>
+            <span class="m-icon m-tonal channel-icon" aria-hidden="true">videocam</span>
+            <h3 class="channel-title">Consulta no inmediata</h3>
+            <div class="channel-body">
+              <p>Videollamada inicial de 30 minutos.</p>
+              <p>Si no necesitás una intervención inmediata, podemos conocer tu caso con más tiempo y explicarte qué opciones tenés y cómo seguir.</p>
+            </div>
+            <a href="#agenda" class="btn-brand">Agendar videollamada</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROMISES -->
+    <section class="promises" id="servicios" aria-labelledby="promises-title">
+      <div class="container">
+        <h2 id="promises-title" class="section-heading promises-heading">
+          ¿Qué podés encontrar acá?
+        </h2>
+        <ol class="promises-list">
+          <li class="promise-row" data-reveal>
+            <span class="m-icon m-tonal promise-icon" aria-hidden="true">explore</span>
+            <div class="promise-content">
+              <h3 class="promise-title">Orientación</h3>
+              <p class="promise-desc">Te ayudamos a entender tu situación y las alternativas disponibles.</p>
+            </div>
+            <span class="m-icon promise-arrow" aria-hidden="true">arrow_forward</span>
+          </li>
+          <li class="promise-row" data-reveal>
+            <span class="m-icon m-tonal promise-icon" aria-hidden="true">handshake</span>
+            <div class="promise-content">
+              <h3 class="promise-title">Acompañamiento</h3>
+              <p class="promise-desc">Analizamos tu caso y te acompañamos en cada paso.</p>
+            </div>
+            <span class="m-icon promise-arrow" aria-hidden="true">arrow_forward</span>
+          </li>
+          <li class="promise-row" data-reveal>
+            <span class="m-icon m-tonal promise-icon" aria-hidden="true">forum</span>
+            <div class="promise-content">
+              <h3 class="promise-title">Canal de atención</h3>
+              <p class="promise-desc">WhatsApp para lo urgente y videollamada para lo que puede esperar.</p>
+            </div>
+            <span class="m-icon promise-arrow" aria-hidden="true">arrow_forward</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. MÉTODO: cinco etapas que se encienden al bajar -->
+    <section class="metodo" id="metodo" aria-labelledby="metodo-title">
+      <div class="container metodo-grid">
+        <div class="metodo-aside">
+          <div class="metodo-head">
+            <h2 id="metodo-title" class="section-heading">Un método pensado para sostener tu caso</h2>
+            <p class="metodo-lead">Cinco etapas conectadas. Cada una apoya a la siguiente, y ninguna se saltea: así se llega a juicio con la prueba ordenada y la estrategia clara.</p>
+          </div>
+          <div class="metodo-card" aria-hidden="true">
+            <img src="img/metodo-bg.jpg" alt="" class="metodo-card-img">
+            <div class="metodo-card-scrim"></div>
+            <div class="metodo-counter">
+              <span class="metodo-num-wrap"><span class="metodo-num" id="metodoNum">01</span></span>
+              <span class="metodo-of">/ 05</span>
+            </div>
+            <p class="metodo-card-title" id="metodoCardTitle">Videollamada gratuita</p>
+            <div class="metodo-bar"><span id="metodoBar"></span></div>
+          </div>
+        </div>
+        <div class="metodo-steps">
+          <span class="mt-rail" aria-hidden="true"><span class="mt-rail-fill" id="metodoRail"></span></span>
+          <ol class="mt-list">
+            <li class="mt-step" data-step="1">
+              <span class="mt-dot" aria-hidden="true">01</span>
+              <div class="mt-text">
+                <h3 class="mt-title">Videollamada gratuita</h3>
+                <p class="mt-desc">Una primera charla sin cargo: escuchamos tu situación, vemos si hay una detención y te decimos qué hacer desde ese momento.</p>
+              </div>
+            </li>
+            <li class="mt-step" data-step="2">
+              <span class="mt-dot" aria-hidden="true">02</span>
+              <div class="mt-text">
+                <h3 class="mt-title">Estudio del expediente</h3>
+                <p class="mt-desc">Leemos cada foja, pedimos la documentación que falte y detectamos nulidades y prescripciones.</p>
+              </div>
+            </li>
+            <li class="mt-step" data-step="3">
+              <span class="mt-dot" aria-hidden="true">03</span>
+              <div class="mt-text">
+                <h3 class="mt-title">Teoría del caso</h3>
+                <p class="mt-desc">Definimos qué vamos a probar, con qué prueba y cómo se lo vamos a contar al juez.</p>
+              </div>
+            </li>
+            <li class="mt-step" data-step="4">
+              <span class="mt-dot" aria-hidden="true">04</span>
+              <div class="mt-text">
+                <h3 class="mt-title">Asumimos representación</h3>
+                <p class="mt-desc">Firmamos el poder y nos presentamos en la causa como tus abogados. Desde ahí, cada escrito y cada audiencia corren por nuestra cuenta.</p>
+              </div>
+            </li>
+            <li class="mt-step" data-step="5">
+              <span class="mt-dot" aria-hidden="true">05</span>
+              <div class="mt-text">
+                <h3 class="mt-title">Resolución y seguimiento</h3>
+                <p class="mt-desc">Sentencia, acuerdo o recurso. Hacemos cumplir lo resuelto.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRACTICE -->
+    <section class="practice" id="defensa" aria-labelledby="practice-title">
+      <div class="container practice-grid">
+        <div class="practice-body">
+        <h2 id="practice-title" class="section-heading">¿Cómo ejercemos la defensa?</h2>
+        <p class="practice-lead">
+          Cada paso existe para que la familia sepa en qué momento está y qué viene después.
+        </p>
+        <ul class="practice-list">
+          <li class="practice-row" data-reveal>
+            <h3 class="practice-title">Reunión personal cuando el caso lo requiere</h3>
+            <p class="practice-desc">Nos encontramos en persona para trabajar sobre el caso sin intermediarios.</p>
+          </li>
+          <li class="practice-row" data-reveal>
+            <h3 class="practice-title">Grupo de WhatsApp con la familia</h3>
+            <p class="practice-desc">Una vía de comunicación directa para sostener el contacto durante todo el proceso, sin quedar esperando respuestas.</p>
+          </li>
+          <li class="practice-row" data-reveal>
+            <h3 class="practice-title">Explicaciones claras del expediente</h3>
+            <p class="practice-desc">Traducimos el lenguaje judicial a algo que puedas entender y decidir con información real.</p>
+          </li>
+          <li class="practice-row" data-reveal>
+            <h3 class="practice-title">Acompañamiento orientado a la familia</h3>
+            <p class="practice-desc">El detenido tiene su defensor. La familia también necesita a alguien que la oriente, y eso es parte de nuestro trabajo.</p>
+          </li>
+        </ul>
+        </div>
+        <div class="defensa-media" tabindex="0" role="button" aria-label="Reproducir o pausar video">
+          <video src="img/defensa.mp4" poster="img/defensa-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 7. GALERÍA: banda a todo el ancho, como en el sitio original -->
+    <section class="galeria-wrap" id="galeria" aria-label="Galería">
+      <div class="galeria">
+        <img src="img/galeria-1.jpg" alt="Casa de Justicia" loading="lazy">
+        <img src="img/galeria-2.jpg" alt="Retrato del abogado Bruno Silvestri" loading="lazy">
+        <img src="img/galeria-3.jpg" alt="Bruno Silvestri tomando un café" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 8. BOOKING -->
+    <section id="agenda" class="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <h2 id="booking-title" class="booking-heading">Agendar videollamada</h2>
+
+        <div class="agenda-embed" data-reveal>
+          <div id="tymeslot-booking" data-username="brunno" data-layout="column" data-locale="es" data-primary-color="#1d233b"></div>
+        </div>
+        <script src="https://agenda.silvestriabogados.com.ar/embed.js" async></script>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER / CONTACTO -->
+  <footer id="contacto" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a href="#" class="brand brand--footer" aria-label="Silvestri Abogados">
+          <img class="footer-logo" src="img/wordmark-texto.png" alt="Silvestri Abogados">
+        </a>
+
+        <ul class="social-list" aria-label="Redes sociales">
+          <li>
+            <a href="https://www.instagram.com/brunno.abogado/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=100090370984661" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@silvestriabogado" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4v11.5a3.5 3.5 0 1 1-2.5-3.35"></path>
+                <path d="M14 4c1.2 2.4 3.2 3.8 5.5 4"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/bruno-silvestri-84590821a/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                <line x1="6.5" y1="10.5" x2="6.5" y2="19"></line>
+                <path d="M11 19v-8.5"></path>
+                <path d="M11 13.5a3.5 3.5 0 0 1 7 0V19"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-map" id="mapa" role="region" aria-label="Mapa de oficinas: La Plata, Dolores y Pila"></div>
+
+      <div class="footer-columns">
+        <div>
+          <p class="footer-label">SEDES</p>
+          <ul class="footer-links">
+            <li class="footer-item">Sede Central: La Plata, Provincia de Buenos Aires.</li>
+            <li class="footer-item">Oficina: Dolores, Provincia de Buenos Aires.</li>
+            <li class="footer-item">Oficina: Pila, Provincia de Buenos Aires.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-label">CONTACTO</p>
+          <ul class="footer-links">
+            <li class="footer-item">
+              <a href="https://wa.me/5492241464455" target="_blank" rel="noopener noreferrer">Teléfono / WhatsApp: +54 9 2241 46-4455</a>
+            </li>
+            <li class="footer-item">
+              <a href="mailto:contacto@silvestriabogados.com.ar">Email: contacto@silvestriabogados.com.ar</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-label">PÁGINAS</p>
+          <ul class="footer-links">
+            <li class="footer-item"><a href="https://www.silvestriabogados.com.ar/preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+            <li class="footer-item"><a href="https://www.silvestriabogados.com.ar/bruno-silvestri.html">Sobre Bruno Silvestri</a></li>
+            <li class="footer-item"><a href="https://www.silvestriabogados.com.ar/privacidad.html">Privacidad</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a
+    href="https://wa.me/5492241464455"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Hablar por WhatsApp"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5z"></path>
+      <path d="M9.5 8.8c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.5.3-1.4.4-2.4.1-1.9-.6-3.7-2.4-4.3-4.3-.3-1-.2-1.9.1-2.4z"></path>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Hero load sequence
+      var startHero = function () {
+        requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
+      };
+      if (document.documentElement.classList.contains('si-lock')) {
+        window.addEventListener('silvestri:intro-fin', startHero, { once: true });
+      } else {
+        startHero();
+      }
+
+      // 2. Scroll reveals
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-animate');
+
+        var revealEls = document.querySelectorAll('[data-reveal]');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              if (el.classList.contains('promise-row') || el.classList.contains('step-row')) {
+                var siblings = Array.prototype.slice.call(el.parentElement.children);
+                var idx = siblings.indexOf(el);
+                setTimeout(function () {
+                  el.classList.add('is-visible');
+                }, idx * 150);
+              } else {
+                el.classList.add('is-visible');
+              }
+              observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+    })();
+  </script>
+<script>
+// Video de "¿Cómo ejercemos la defensa?": se reproduce solo cuando está a la vista
+// y un clic lo pausa o lo reanuda (igual que en Wix).
+(function () {
+  const v = document.querySelector('#defensa video');
+  if (!v) return;
+  let pausadoPorUsuario = false;
+  // Con "reducir movimiento" activado, el video arranca pausado
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pausadoPorUsuario = true; v.removeAttribute('autoplay'); v.pause(); }
+  const caja = v.closest('.defensa-media');
+  const alternar = () => {
+    if (v.paused) { pausadoPorUsuario = false; v.play().catch(() => {}); }
+    else { pausadoPorUsuario = true; v.pause(); }
+  };
+  caja.addEventListener('click', alternar);
+  caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !pausadoPorUsuario) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }).observe(v);
+  }
+})();
+
+// ============ MAPA DEL PIE (Google Maps) ============
+// Sin clave: muestra el mapa común de Google (iframe), centrado en la sede de La Plata.
+// Con clave: queda IGUAL al de Wix (oscuro, 3 oficinas, globo "Sede La Plata" abierto).
+// Para activarlo, pegá tu clave entre las comillas:
+const GOOGLE_MAPS_KEY = 'AIzaSyAEINSu9xkGDg3D-wK-rk_7II4Iml3lJNM';
+
+(function () {
+  const el = document.getElementById('mapa');
+  if (!el) return;
+  // En tablet y celular el mapa está oculto: no se carga (no gasta cargas de Google)
+  if (getComputedStyle(el).display === 'none') return;
+  const oficinas = [
+    { nombre: 'Sede La Plata',   lat: -34.9204948, lng: -57.9535657 },
+    { nombre: 'Oficina Dolores', lat: -36.3152317, lng: -57.6753107 },
+    { nombre: 'Oficina Pila',    lat: -35.999892,  lng: -58.1456885 },
+  ];
+
+  // Mapa común de Google, oscurecido con un filtro (se usa sin clave o si Google rechaza la clave,
+  // por ejemplo al abrir el sitio desde tu PC: la clave solo funciona en silvestriabogados.com.ar).
+  function mapaSimple() {
+    el.innerHTML = '<iframe class="mapa-oscuro" title="Mapa - Sede La Plata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ' +
+      'src="https://maps.google.com/maps?q=' + oficinas[0].lat + ',' + oficinas[0].lng + '&z=6&hl=es&output=embed"></iframe>';
+  }
+  window.gm_authFailure = mapaSimple;
+  if (!GOOGLE_MAPS_KEY || location.protocol === 'file:') { mapaSimple(); return; }
+
+  // Estilo oscuro exacto del sitio de Wix
+  const estilo = [
+    {featureType:'all',elementType:'labels.text.fill',stylers:[{saturation:36},{color:'#000000'},{lightness:40}]},
+    {featureType:'all',elementType:'labels.text.stroke',stylers:[{visibility:'on'},{color:'#000000'},{lightness:16}]},
+    {featureType:'all',elementType:'labels.icon',stylers:[{visibility:'off'}]},
+    {featureType:'administrative',elementType:'geometry.fill',stylers:[{color:'#000000'},{lightness:20}]},
+    {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#000000'},{lightness:17},{weight:1.2}]},
+    {featureType:'administrative.locality',elementType:'labels.text',stylers:[{visibility:'on'},{color:'#ff0000'}]},
+    {featureType:'administrative.locality',elementType:'labels.text.fill',stylers:[{color:'#ff549b'}]},
+    {featureType:'administrative.locality',elementType:'labels.text.stroke',stylers:[{weight:0.01},{color:'#ff549b'}]},
+    {featureType:'landscape',elementType:'geometry',stylers:[{color:'#000000'},{lightness:20}]},
+    {featureType:'poi',elementType:'geometry',stylers:[{color:'#000000'},{lightness:21}]},
+    {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#000000'},{lightness:17}]},
+    {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#000000'},{lightness:29},{weight:0.2}]},
+    {featureType:'road.arterial',elementType:'geometry',stylers:[{color:'#000000'},{lightness:18}]},
+    {featureType:'road.local',elementType:'geometry',stylers:[{color:'#000000'},{lightness:16}]},
+    {featureType:'road.local',elementType:'geometry.stroke',stylers:[{color:'#00aadc'}]},
+    {featureType:'transit',elementType:'geometry',stylers:[{color:'#000000'},{lightness:19}]},
+    {featureType:'water',elementType:'geometry',stylers:[{color:'#000000'},{lightness:17}]}
+  ];
+
+  window.iniciarMapa = function () {
+    const mapa = new google.maps.Map(el, {
+      center: { lat: oficinas[0].lat, lng: oficinas[0].lng }, zoom: 4,
+      styles: estilo, mapTypeControl: false, streetViewControl: false,
+      zoomControl: true, fullscreenControl: true
+    });
+    const globo = new google.maps.InfoWindow();
+    oficinas.forEach((o, i) => {
+      const m = new google.maps.Marker({ position: { lat: o.lat, lng: o.lng }, map: mapa, title: o.nombre });
+      const html = '<strong>' + o.nombre + '</strong><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + o.lat + ',' + o.lng + '">Direcciones</a>';
+      m.addListener('click', () => { globo.setContent(html); globo.open(mapa, m); });
+      if (i === 0) { globo.setContent(html); globo.open(mapa, m); }
+    });
+  };
+  // Se carga recién cuando el pie se acerca a la pantalla
+  const cargar = () => {
+    const s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(GOOGLE_MAPS_KEY) + '&language=es&region=AR&loading=async&callback=iniciarMapa';
+    s.async = true;
+    s.onerror = mapaSimple;   // si Google no responde, mapa común
+    document.head.appendChild(s);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); cargar(); } }, { rootMargin: '400px' });
+    io.observe(el);
+  } else cargar();
+})();
+</script>
+<script>
+// Método: la etapa que está a la altura de lectura se enciende; la tarjeta muestra su número.
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.mt-step'));
+  if (!steps.length) return;
+  var rail = document.getElementById('metodoRail');
+  var num = document.getElementById('metodoNum');
+  var title = document.getElementById('metodoCardTitle');
+  var bar = document.getElementById('metodoBar');
+  var img = document.querySelector('.metodo-card-img');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = -1;
+  function setCurrent(i) {
+    if (i === current) return;
+    var first = current === -1;
+    current = i;
+    steps.forEach(function (li, k) {
+      li.classList.toggle('is-reached', k <= i);
+      li.classList.toggle('is-current', k === i);
+    });
+    var label = ('0' + (i + 1)).slice(-2);
+    var name = steps[i].querySelector('.mt-title').textContent;
+    if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+    if (img && !reduced) { img.style.scale = String(1.08 - i * 0.015); img.style.translate = '0 ' + (-i * 1.2) + '%'; }
+    if (first || reduced) { num.textContent = label; title.textContent = name; return; }
+    num.classList.add('is-out'); title.classList.add('is-swap');
+    setTimeout(function () {
+      num.textContent = label; title.textContent = name;
+      num.classList.remove('is-out'); num.classList.add('is-in');
+      void num.offsetWidth;
+      num.classList.remove('is-in'); title.classList.remove('is-swap');
+    }, 260);
+  }
+  SilvScroll.sumar(function () {
+    var line = window.innerHeight * 0.55, idx = 0;
+    steps.forEach(function (li, k) { if (li.getBoundingClientRect().top < line) idx = k; });
+    var list = steps[0].parentElement.getBoundingClientRect();
+    return { idx: idx, p: (line - list.top) / Math.max(1, list.height - 44) };
+  }, function (d) {
+    setCurrent(d.idx);
+    if (rail) rail.style.transform = 'scaleY(' + Math.max(0, Math.min(1, d.p)) + ')';
+  });
+})();
+</script>
+<script>
+// Animación general: barridos de texto, cortinas en fotos y parallax de portada
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  var TXT = '.intro .eyebrow, .intro-heading, .intro-columns p, .channels-wrap .eyebrow, .channels-heading, .promises-heading, .metodo-head > *, #practice-title, .practice-lead, .booking-heading, .footer-logo, .social-list li, .footer-columns > div, .footer-legal';
+  function mark(sel, cls) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.classList.contains(cls)) return;
+      el.classList.add(cls);
+      var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
+      el.style.setProperty('--rv-d', Math.min(sibs.indexOf(el), 5) * 110 + 'ms');
+    });
+  }
+  mark(TXT, 'rv');
+  // Imágenes y video: aparecen subiendo apenas; la foto de adentro se asienta
+  Array.prototype.forEach.call(document.querySelectorAll('.metodo-card, .defensa-media'), function (el) { el.classList.add('rv-m'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.galeria img'), function (el, i) { el.classList.add('rv-g'); el.style.setProperty('--rv-d', i * 140 + 'ms'); });
+  root.classList.add('rv-on');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  var go = function () { document.querySelectorAll('.rv, .rv-x, .rv-m, .rv-g, .galeria-wrap').forEach(function (el) { io.observe(el); }); };
+  if (root.classList.contains('si-lock')) window.addEventListener('silvestri:intro-fin', go, { once: true }); else go();
+
+  var heroImg = document.querySelector('.hero-media img'), hero = document.querySelector('.hero');
+  if (heroImg && hero) SilvScroll.sumar(function () {
+    return { y: window.scrollY, h: hero.offsetHeight };
+  }, function (d) {
+    if (d.y < d.h * 1.2) heroImg.style.translate = '0 ' + (d.y * 0.28) + 'px';
+  });
+})();
+</script>
+<script>
+// Material: onda al tocar botones
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.btn-brand, .btn-outline, .btn-hero, .btn-header, .whatsapp-float');
+    if (!b) return;
+    var host = b.querySelector(':scope > .ripple-host');
+    if (!host) { host = document.createElement('span'); host.className = 'ripple-host'; b.appendChild(host); }
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+    var dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.width = dot.style.height = d + 'px';
+    dot.style.left = (e.clientX - r.left - d / 2) + 'px';
+    dot.style.top = (e.clientY - r.top - d / 2) + 'px';
+    host.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 700);
+  });
+})();
+// Bloque 2: el titular se va "encendiendo" palabra por palabra al bajar
+(function () {
+  var h = document.querySelector('.intro-heading');
+  if (!h) return;
+  var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function (t) {
+    var frag = document.createDocumentFragment();
+    t.textContent.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+      var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part; frag.appendChild(sp);
+    });
+    t.parentNode.replaceChild(frag, t);
+  });
+  var words = h.querySelectorAll('.w');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { words.forEach(function (w) { w.classList.add('on'); }); return; }
+  SilvScroll.sumar(function () {
+    var r = h.getBoundingClientRect(), vh = window.innerHeight;
+    return Math.round(Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.45))) * words.length);
+  }, function (lit) {
+    words.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
+  });
+})();
+</script>
+<script>
+// Celular: marca el elemento que está en el centro de la pantalla
+(function () {
+  if (!window.matchMedia('(hover: none)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.intro-col, .channel-card, .promise-row, .practice-row, .defensa-media'));
+  SilvScroll.sumar(function () {
+    var mid = window.innerHeight * 0.5;
+    return els.map(function (el) { var r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+  }, function (foco) {
+    els.forEach(function (el, i) { el.classList.toggle('en-foco', foco[i]); });
+  });
+})();
+</script>
+<script>
+// Medición (Google Analytics): clics en WhatsApp, agenda, redes y email
+(function () {
+  function ubicacion(a) {
+    if (a.classList.contains('whatsapp-float')) return 'flotante';
+    if (a.closest('.mini-bar')) return 'barra';
+    if (a.closest('.site-header')) return 'encabezado';
+    if (a.closest('.hero')) return 'portada';
+    if (a.closest('.channels-wrap')) return 'canales';
+    if (a.closest('#agenda')) return 'agenda';
+    if (a.closest('.site-footer')) return 'pie';
+    return 'otra';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || !window.gtag) return;
+    var h = a.getAttribute('href'), u = ubicacion(a);
+    if (/wa\.me|whatsapp\.com/.test(h)) { gtag('event', 'whatsapp_click', { ubicacion: u }); gtag('event', 'generate_lead', { metodo: 'whatsapp' }); }
+    else if (h === '#agenda') gtag('event', 'agendar_click', { ubicacion: u });
+    else if (/^mailto:/.test(h)) gtag('event', 'email_click', { ubicacion: u });
+    else if (/instagram|facebook|tiktok|linkedin/.test(h)) gtag('event', 'red_social_click', { red: (h.match(/instagram|facebook|tiktok|linkedin/) || [''])[0], ubicacion: u });
+  });
+})();
+</script>
+<script>
+// Barra al subir, indicador de sección y tono del fondo
+(function () {
+  var root = document.documentElement, hero = document.querySelector('.hero'), bar = document.getElementById('miniBar'), nav = document.getElementById('secNav');
+  var ids = ['acompanamiento', 'canales', 'servicios', 'metodo', 'defensa', 'galeria', 'agenda'];
+  var nombres = ['Acompañamiento', 'Canales de contacto', 'Qué podés encontrar', 'El método', 'Cómo ejercemos la defensa', 'Galería', 'Agendar videollamada'];
+  var secs = ids.map(function (id) { return document.getElementById(id); });
+  var calidos = { metodo: 1, defensa: 1 };
+  var links = ids.map(function (id, k) {
+    var a = document.createElement('a');
+    a.href = '#' + id;
+    a.setAttribute('aria-label', nombres[k]);
+    a.appendChild(document.createElement('span'));
+    nav.appendChild(a);
+    return a;
+  });
+  var lastY = window.scrollY, actual = -1;
+  SilvScroll.sumar(function () {
+    var vh = window.innerHeight, mid = vh * 0.5, idx = -1;
+    secs.forEach(function (sec, k) { if (sec) { var r = sec.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) idx = k; } });
+    return { y: window.scrollY, heroH: hero ? hero.offsetHeight : vh, idx: idx };
+  }, function (d) {
+    var y = d.y, idx = d.idx;
+    // 1. Barra: aparece al subir, pasada la portada
+    if (y < d.heroH * 0.8 || root.classList.contains('si-lock')) bar.classList.remove('is-on');
+    else if (y < lastY - 4) bar.classList.add('is-on');
+    else if (y > lastY + 4) bar.classList.remove('is-on');
+    lastY = y;
+    // 2 y 3. Sección en el centro de la pantalla
+    if (idx !== actual) {
+      actual = idx;
+      links.forEach(function (a, k) { a.classList.toggle('is-active', k === idx); if (k === idx) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      nav.classList.toggle('is-on', idx !== -1);
+      nav.classList.toggle('sobre-oscuro', ids[idx] === 'galeria');
+      root.classList.toggle('tono-calido', idx !== -1 && !!calidos[ids[idx]]);
+    }
+  });
+})();
+</script>
+</body>
+</html>

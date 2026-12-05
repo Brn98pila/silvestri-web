@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio — Método de trabajo</title>
+<meta name="robots" content="noindex, indexifembedded">
+
+<!-- ============ 1) FUENTES (pegar en el <head> de tu web) ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+
+<!-- ============ 2) ESTILOS (pegar en el <head> o en tu hoja de estilos) ============ -->
+<style>
+/* ---- Reset del iframe del Embed HTML: saca el margen blanco y evita barras de scroll ---- */
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1d233b}
+
+/* La sección ocupa TODO el espacio donde la embebas (ancho y alto del Embed HTML).
+   Todo el contenido se escala solo según ese espacio: nada se corta ni se pierde. */
+.exp-metodo{
+  --exm-stone:#1c1c17;   /* gris grafito */
+  --exm-navy:#1d233b;    /* azul oscuro */
+  --exm-ivory:#fdfdf1;   /* líneas y texto */
+  --exm-muted:rgba(253,253,241,.72);   /* texto secundario */
+  --exm-dim:rgba(253,253,241,.28);
+  --exm-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --exm-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --exm-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;
+  container-name:exm;container-type:size;
+  background:var(--exm-navy);color:var(--exm-ivory);font-family:var(--exm-body);
+}
+.exp-metodo *{box-sizing:border-box}
+
+/* Medidas de diseño (en "px base"). Se multiplican por --exm-u, que se calcula según el tamaño real del espacio. */
+.exp-metodo .exm-inner{
+  --exm-u:min(100vw/1265,100vh/520);        /* base de diseño: 1265 x 520 */
+  --cols:minmax(0,1fr) minmax(0,1.15fr);
+  --pad-y:22; --pad-x:48; --h2:26; --lead:14; --gap:10;
+  --numcol:34; --num:32; --numf:11; --colgap:14; --b:14; --s:13; --smax:90; --fig:10;
+  position:absolute;inset:0;display:grid;grid-template-columns:var(--cols);
+}
+@supports (width:1cqw){
+  .exp-metodo .exm-inner{--exm-u:min(100cqw/1265,100cqh/520)}
+}
+
+/* panel izquierdo: foto + animación */
+/* Foto de fondo incrustada (base64): no hace falta ningún archivo aparte. */
+.exp-metodo .exm-pillar{position:relative;overflow:hidden;border-right:1px solid var(--exm-dim);min-width:0;min-height:0;
+  background:linear-gradient(180deg,rgba(28,28,23,.80) 0%,rgba(28,28,23,.70) 45%,rgba(28,28,23,.88) 100%),
+             url("../img/metodo-bg.jpg") center/cover no-repeat,var(--exm-stone)}
+.exp-metodo .exm-pillar::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+  background:radial-gradient(120% 60% at 30% 20%,rgba(253,253,241,.07),transparent 60%),
+             radial-gradient(90% 70% at 80% 90%,rgba(253,253,241,.05),transparent 60%)}
+.exp-metodo .exm-pillar svg{position:absolute;inset:0;width:100%;height:100%}
+.exp-metodo .exm-fig,.exp-metodo .exm-side{position:absolute;right:calc(18*var(--exm-u));writing-mode:vertical-rl;font-family:var(--exm-mono);font-size:calc(var(--fig)*var(--exm-u))}
+.exp-metodo .exm-fig{top:calc(22*var(--exm-u));letter-spacing:.2em;opacity:.65}
+.exp-metodo .exm-side{bottom:calc(22*var(--exm-u));transform:rotate(180deg);letter-spacing:.24em}
+
+/* panel derecho: pasos */
+.exp-metodo .exm-steps{padding-block:calc(var(--pad-y)*var(--exm-u));padding-inline:calc(var(--pad-x)*var(--exm-u));display:flex;flex-direction:column;min-width:0;min-height:0;font-size:calc(16*var(--exm-u))}
+.exp-metodo h2{font-family:var(--exm-display);font-weight:400;font-size:calc(var(--h2)*var(--exm-u));margin:0;line-height:1.15;text-wrap:balance;color:var(--exm-ivory)}
+.exp-metodo .exm-lead{color:var(--exm-muted);font-size:calc(var(--lead)*var(--exm-u));line-height:1.45;max-width:70ch;margin:calc(8*var(--exm-u)) 0 0}
+.exp-metodo ol{list-style:none;margin:auto 0;padding:0 0 0 calc(18*var(--exm-u));border-left:1px solid var(--exm-dim);display:flex;flex-direction:column;gap:calc(var(--gap)*var(--exm-u));max-width:62ch}
+.exp-metodo li{display:grid;grid-template-columns:calc(var(--numcol)*var(--exm-u)) minmax(0,1fr);gap:calc(var(--colgap)*var(--exm-u));align-items:start;position:relative;margin:0}
+.exp-metodo li::before{content:"";position:absolute;left:calc(-18*var(--exm-u));top:calc(var(--num)*var(--exm-u)/2);width:calc(18*var(--exm-u));height:1px;background:var(--exm-dim)}
+.exp-metodo .exm-num{width:calc(var(--num)*var(--exm-u));height:calc(var(--num)*var(--exm-u));border-radius:50%;border:1px solid var(--exm-dim);display:grid;place-items:center;font-family:var(--exm-mono);font-size:calc(var(--numf)*var(--exm-u));color:var(--exm-muted);transition:background .35s,color .35s,border-color .35s}
+.exp-metodo .exm-txt{padding-top:calc(5*var(--exm-u));min-width:0}
+.exp-metodo .exm-txt b{display:block;font-weight:600;font-size:calc(var(--b)*var(--exm-u));letter-spacing:.01em;opacity:.45;transition:opacity .35s}
+.exp-metodo .exm-txt span{display:block;font-size:calc(var(--s)*var(--exm-u));line-height:1.45;color:var(--exm-muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease .05s}
+.exp-metodo li.on .exm-num{border-color:var(--exm-ivory);color:var(--exm-ivory)}
+.exp-metodo li.on .exm-txt b{opacity:1}
+.exp-metodo li.on .exm-txt span{max-height:calc(var(--smax)*var(--exm-u));opacity:1}
+.exp-metodo li.now .exm-num{background:var(--exm-ivory);color:var(--exm-navy)}
+
+/* Si el espacio es angosto (celular / columna chica): diseño compacto, base 375 x 600 */
+@container exm (max-width:900px){
+  .exp-metodo .exm-inner{
+    --exm-u:min(100cqw/375,100cqh/600);
+    --cols:minmax(0,.8fr) minmax(0,1.2fr);
+    --pad-y:28; --pad-x:16; --h2:20; --gap:14;
+    --numcol:28; --num:28; --numf:10; --colgap:10; --b:13; --s:12; --smax:150; --fig:9;
+  }
+  .exp-metodo .exm-lead{display:none}
+  .exp-metodo li.on:not(.now) .exm-txt span{max-height:0;opacity:0}
+}
+
+/* Línea de tiempo de etapas (solo se usa en celular) */
+.exp-metodo .exm-tl{display:none}
+
+/* ===== Celular (hasta 600px de ancho): todo entra en una pantalla =====
+   75% de alto para la animación (con el título encima) y 25% para la etapa actual,
+   que entra desde la derecha y sale hacia la izquierda. */
+@container exm (max-width:600px){
+  .exp-metodo .exm-inner{
+    --exm-u:min(100cqw/375,100cqh/780);   /* se achica también si la pantalla es baja (iPhone SE, etc.) */
+    --cols:minmax(0,1fr);
+    --pad-y:22; --pad-x:22; --h2:23; --gap:14;
+    --numcol:34; --num:32; --numf:11; --colgap:14; --b:15; --s:13; --fig:9;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,3fr) minmax(0,1fr);   /* 75% animación / 25% texto */
+  }
+
+  /* Panel de la animación */
+  .exp-metodo .exm-pillar{border-right:0;border-bottom:1px solid var(--exm-dim)}
+  .exp-metodo .exm-pillar svg{inset:auto;left:0;top:calc(104*var(--exm-u));width:100%;height:calc(100% - 112*var(--exm-u));transform:none}
+
+  /* Título centrado arriba, sobre la foto */
+  .exp-metodo h2{position:absolute;z-index:1;top:calc(26*var(--exm-u));left:calc(var(--pad-x)*var(--exm-u));right:calc(var(--pad-x)*var(--exm-u));
+    margin-inline:auto;max-width:15ch;text-align:center;font-size:calc(29*var(--exm-u));line-height:1.12;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+  .exp-metodo .exm-lead{display:none}
+
+  /* Sin rótulos laterales en celular */
+  .exp-metodo .exm-fig,
+  .exp-metodo .exm-side{display:none}
+
+  /* Panel de texto: línea de tiempo + una etapa por vez */
+  .exp-metodo .exm-steps{justify-content:center;gap:calc(14*var(--exm-u));overflow:hidden;padding-block:calc(14*var(--exm-u))}
+  .exp-metodo .exm-tl{display:flex;justify-content:space-between;position:relative;margin-inline:calc(6*var(--exm-u))}
+  .exp-metodo .exm-tl::before,
+  .exp-metodo .exm-tl-fill{content:"";position:absolute;top:50%;left:calc(14*var(--exm-u));height:1px}
+  .exp-metodo .exm-tl::before{right:calc(14*var(--exm-u));background:var(--exm-dim)}
+  .exp-metodo .exm-tl-fill{width:calc((100% - 28*var(--exm-u))*var(--p,0));background:var(--exm-ivory);transition:width .75s cubic-bezier(.65,0,.35,1)}
+  .exp-metodo .exm-tl span{position:relative;width:calc(28*var(--exm-u));height:calc(28*var(--exm-u));border-radius:50%;border:1px solid var(--exm-dim);
+    background:var(--exm-navy);display:grid;place-items:center;font-family:var(--exm-mono);font-size:calc(10*var(--exm-u));color:var(--exm-muted);
+    transition:background .4s,color .4s,border-color .4s}
+  .exp-metodo .exm-tl span.on{border-color:var(--exm-ivory);color:var(--exm-ivory)}
+  .exp-metodo .exm-tl span.now{background:var(--exm-ivory);color:var(--exm-navy)}
+  .exp-metodo ol{display:grid;margin:0;padding:0;border-left:0;max-width:none}
+  .exp-metodo li{grid-area:1/1;grid-template-columns:minmax(0,1fr);text-align:center;transform:translateX(110%);opacity:0;
+    transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .5s ease}
+  .exp-metodo li::before,
+  .exp-metodo li .exm-num{display:none}
+  .exp-metodo .exm-txt{padding-top:0}
+  .exp-metodo li.on:not(.now){transform:translateX(-110%)}   /* la etapa anterior sale hacia la izquierda */
+  .exp-metodo li.now{transform:none;opacity:1}
+  .exp-metodo li .exm-txt b,
+  .exp-metodo li.on:not(.now) .exm-txt b{opacity:1}
+  .exp-metodo li .exm-txt span,
+  .exp-metodo li.on:not(.now) .exm-txt span{max-height:none;opacity:1;margin-top:calc(4*var(--exm-u))}
+}
+@media (prefers-reduced-motion:reduce){.exp-metodo .exm-num,.exp-metodo .exm-txt b,.exp-metodo .exm-txt span,.exp-metodo li{transition:none}}
+</style>
+</head>
+<body>
+
+
+<!-- ============ 3) HTML DE LA SECCIÓN (pegar donde quieras que aparezca) ============ -->
+<section class="exp-metodo" id="exm-metodo" aria-label="Método de trabajo">
+ <div class="exm-inner">
+  <div class="exm-pillar">
+    <svg id="exm-svg" viewBox="0 240 300 650" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="exm-fig" aria-hidden="true">FIG. I — FOJAS 1 A 5</div>
+    <div class="exm-side" aria-hidden="true">EL EXPEDIENTE</div>
+  </div>
+  <div class="exm-steps">
+    <h2>Un método pensado para sostener tu caso</h2>
+    <p class="exm-lead">Cinco etapas conectadas. Cada una apoya a la siguiente, y ninguna se saltea: así se llega a juicio con la prueba ordenada y la estrategia clara.</p>
+    <div class="exm-tl" aria-hidden="true"><i class="exm-tl-fill"></i><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+    <ol id="exm-list">
+      <li><div class="exm-num">01</div><div class="exm-txt"><b>Videollamada gratuita →</b><span>Una primera charla sin cargo: escuchamos tu situación, vemos si hay una detención y te decimos qué hacer desde ese momento.</span></div></li>
+      <li><div class="exm-num">02</div><div class="exm-txt"><b>Estudio del expediente →</b><span>Leemos cada foja, pedimos la documentación que falte y detectamos nulidades y prescripciones.</span></div></li>
+      <li><div class="exm-num">03</div><div class="exm-txt"><b>Teoría del caso →</b><span>Definimos qué vamos a probar, con qué prueba y cómo se lo vamos a contar al juez.</span></div></li>
+      <li><div class="exm-num">04</div><div class="exm-txt"><b>Asumimos representación →</b><span>Firmamos el poder y nos presentamos en la causa como tus abogados. Desde ahí, cada escrito y cada audiencia corren por nuestra cuenta.</span></div></li>
+      <li><div class="exm-num">05</div><div class="exm-txt"><b>Resolución y seguimiento →</b><span>Sentencia, acuerdo o recurso. Hacemos cumplir lo resuelto y te explicamos cada paso.</span></div></li>
+    </ol>
+  </div>
+ </div>
+</section>
+
+
+<!-- ============ 4) SCRIPT (pegar al final del <body>, después de la sección) ============ -->
+<script>
+(() => {
+  const section = document.getElementById("exm-metodo");
+  const svg = document.getElementById("exm-svg");
+  const items = [...document.querySelectorAll("#exm-list li")];
+  const tl = document.querySelector("#exm-metodo .exm-tl");
+  const dots = [...document.querySelectorAll("#exm-metodo .exm-tl span")];
+  if (!section || !svg) return;
+
+  // --- ajustes de tiempo (segundos) ---
+  const HOLD = 1.15;   // pausa en cada etapa
+  const MOVE = 0.95;   // duración de la transición entre etapas
+
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+  const Q = (c, u, v) => { const [a, b, d, e] = c; return [
+    a[0]*(1-u)*(1-v) + b[0]*u*(1-v) + d[0]*(1-u)*v + e[0]*u*v,
+    a[1]*(1-u)*(1-v) + b[1]*u*(1-v) + d[1]*(1-u)*v + e[1]*u*v ]; };
+  const P = pts => "M" + pts.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join(" L");
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+
+  // colores
+  const C = { ink: "#fdfdf1", top: "#2b2b25", sideL: "#1c1c17", sideR: "#24241e", fold: "#202019" };
+
+  // geometría isométrica de la pila
+  const cx = 150, base = 700, t = 9, W = 150, L = 200;
+  const u = [W*.82, W*.38], v = [-L*.62, L*.34];
+  const corners = (y0, sc = 1) => { const f = (a, b) => [cx + sc*(a*u[0]/2 + b*v[0]/2), y0 + sc*(a*u[1]/2 + b*v[1]/2)];
+    return { tl: f(-1,-1), tr: f(1,-1), br: f(1,1), bl: f(-1,1) }; };
+  const quad = c => [c.tl, c.tr, c.bl, c.br];
+  const rest = k => base - k * t;
+  const fallWin = k => [k - .5, k - .2];
+
+  // ---------- dibujo ----------
+  const uid = "exm" + Math.random().toString(36).slice(2, 7);
+  const defs = el("defs", {}, svg);
+  const soft = el("filter", { id: uid + "soft", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
+  el("feGaussianBlur", { stdDeviation: 9 }, soft);
+  const soft2 = el("filter", { id: uid + "soft2", x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
+  el("feGaussianBlur", { stdDeviation: 3.5 }, soft2);
+  const orbGrad = el("radialGradient", { id: uid + "orb", cx: "36%", cy: "32%", r: "72%" }, defs);
+  [["0%", "#fdfdf1"], ["60%", "#f1f1e4"], ["100%", "#c4c4b6"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, orbGrad));
+
+  const root = el("g", {}, svg);
+  el("ellipse", { cx: cx + 18, cy: base + 52, rx: 150, ry: 34, fill: "#000", opacity: .45, filter: `url(#${uid}soft)` }, root);
+
+  const slab = (y0, k, top, sL, sR, scale = 1) => { const c = corners(y0, scale), g = el("g", {}, root);
+    const stroke = { stroke: C.ink, "stroke-width": 1, "stroke-linejoin": "round" };
+    el("path", Object.assign({ d: P([c.bl, c.br, [c.br[0], c.br[1] + k], [c.bl[0], c.bl[1] + k]]) + " Z", fill: sL }, stroke), g);
+    el("path", Object.assign({ d: P([c.br, c.tr, [c.tr[0], c.tr[1] + k], [c.br[0], c.br[1] + k]]) + " Z", fill: sR }, stroke), g);
+    el("path", Object.assign({ d: P([c.tl, c.tr, c.br, c.bl]) + " Z", fill: top }, stroke), g);
+    return { g, c }; };
+
+  slab(base + 14, 10, C.fold, C.sideL, C.sideR, 1.07);            // carpeta base
+  const sheets = [0,1,2,3,4].map(() => {                            // 5 fojas
+    const s = slab(0, t, C.top, C.sideL, C.sideR);
+    const q = quad(s.c);
+    for (let r = 0; r < 7; r++) { const vv = .14 + r * .075; el("path", { d: P([Q(q, .12, vv), Q(q, r === 6 ? .5 : .88, vv)]), fill: "none", stroke: C.ink, "stroke-width": 1, opacity: .26 }, s.g); }
+    el("path", { d: P([Q(q, .12, .72), Q(q, .36, .72)]), fill: "none", stroke: C.ink, "stroke-width": 1, opacity: .21 }, s.g);
+    return s;
+  });
+
+  const drop = el("ellipse", { rx: 40, ry: 12, fill: "#000", filter: `url(#${uid}soft2)`, opacity: 0 }, root);   // sombra de la esfera
+  const R = 50;
+  const orb = el("g", {}, root);
+  el("circle", { r: R, fill: `url(#${uid}orb)` }, orb);
+
+  // ---------- estado según el progreso (p de 0 a 1) ----------
+  let lastIdx = -1;
+  function render(p) {
+    const f = clamp(p) * 4;
+    sheets.forEach((sh, k) => {
+      let y = rest(k), vis = 1;
+      if (k > 0) { const [a, b] = fallWin(k); const q = clamp((f - a) / (b - a)); const e = 1 - Math.pow(1 - q, 3); y = rest(k) - (1 - e) * 560; vis = q <= 0 ? 0 : clamp(q * 4); }
+      sh.g.setAttribute("transform", `translate(0 ${y.toFixed(2)})`);
+      sh.g.style.opacity = vis;
+    });
+    const stops = [400, 462, 522, 580, 0].map((y, i) => ({ y, s: .3 + .4 * i / 4 }));
+    stops[4].y = rest(4) - R * stops[4].s;
+    const i = Math.min(3, Math.floor(f)), q = f >= 4 ? 1 : ease(f - i);
+    const y = stops[i].y + (stops[i + 1].y - stops[i].y) * q, s = stops[i].s + (stops[i + 1].s - stops[i].s) * q;
+    orb.setAttribute("transform", `translate(${cx} ${y.toFixed(2)}) scale(${s.toFixed(4)})`);
+    let landed = 0; for (let k = 1; k < 5; k++) if (f >= fallWin(k)[1]) landed = k;
+    const topY = rest(landed), near = clamp(1 - (topY - (y + R * s)) / 260);
+    drop.setAttribute("cx", cx + 8); drop.setAttribute("cy", topY + 2);
+    drop.setAttribute("rx", (24 + 26 * near) * (.6 + s)); drop.setAttribute("ry", (7 + 6 * near) * (.6 + s));
+    drop.setAttribute("opacity", .55 * (.25 + .75 * near));
+    const idx = Math.round(f);
+    if (idx !== lastIdx) { lastIdx = idx; items.forEach((li, j) => { li.classList.toggle("on", j <= idx); li.classList.toggle("now", j === idx); });
+      dots.forEach((d, j) => { d.classList.toggle("on", j <= idx); d.classList.toggle("now", j === idx); });
+      if (tl) tl.style.setProperty("--p", Math.min(idx, 4) / 4); }
+  }
+
+  // ---------- reproducción automática ----------
+  // se reproduce una vez al entrar en pantalla, queda en la etapa 5, y vuelve a empezar solo si la sección sale y vuelve a entrar
+  const SEG = HOLD + MOVE;
+  const timeline = tt => { if (tt >= 4 * SEG) return 4; const i = Math.floor(tt / SEG), r = tt - i * SEG; return i + (r < HOLD ? 0 : (r - HOLD) / MOVE); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let clock = 0, last = performance.now(), wasVisible = false, ioVisible = null;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { ioVisible = es[es.length - 1].intersectionRatio >= .35; }, { threshold: [0, .35, .6, 1] }).observe(section);
+  const inView = () => { if (ioVisible !== null) return ioVisible;
+    const r = section.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+    return r.top < h * .8 && r.bottom > h * .2; };
+  const loop = now => {
+    const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now;
+    const vis = inView();
+    if (vis && !wasVisible) clock = 0;
+    wasVisible = vis;
+    if (vis) clock += dt;
+    const f = reduce ? Math.min(4, Math.floor(clock / SEG)) : timeline(clock);
+    if (f !== loop.lastF) { loop.lastF = f; render(f / 4); }
+    requestAnimationFrame(loop);
+  };
+  render(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+
+</body>
+</html>

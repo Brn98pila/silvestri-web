@@ -1,0 +1,14 @@
+/* Intro de entrada (de tu artefacto "Intro Silvestri Abogados") */
+#si-intro{position:fixed;inset:0;z-index:2147483000;background:#fdfdf1;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#si-intro .si-stage{position:absolute;inset:0;display:grid;place-items:center}
+#si-intro .si-h{width:min(560px,82vw);height:auto;display:block;overflow:visible}
+#si-intro .si-v{height:min(56vh,520px);width:auto;display:block;overflow:visible}
+#si-intro .si-door{position:absolute;top:0;bottom:0;width:50%;background:#1d233b}
+#si-intro .si-l{left:0} #si-intro .si-r{right:0}
+#si-intro .si-seam{position:absolute;top:0;bottom:0;left:calc(50% - .5px);width:1px;background:#fdfdf1;transform:scaleY(0)}
+html.si-lock,html.si-lock body{overflow:hidden!important}
+/* mientras dura la intro, el título de portada espera para aparecer */
+html.si-lock .fade{animation-play-state:paused}
+
+/* tapa la página desde el primer instante hasta que arranca la intro */
+html.si-pre::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#fdfdf1}
