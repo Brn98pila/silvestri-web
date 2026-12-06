@@ -4,6 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
+    // En computadora la página se ve como con el navegador al 125 %. En pantallas
+    // más angostas se agranda menos, para que el diseño de escritorio siga entrando
+    // (necesita unos 1120 px). Teléfonos y tablets quedan igual.
+    (function () {
+      var html = document.documentElement;
+      function escala() {
+        var w = window.innerWidth;
+        var z = window.matchMedia('(hover: hover) and (pointer: fine)').matches ? Math.max(1, Math.min(1.25, w / 1120)) : 1;
+        html.style.zoom = z > 1.01 ? z.toFixed(3) : '';
+        html.classList.toggle('pc-ampliada', z > 1.01);
+        // alto de la ventana medido en el tamaño ampliado, para que la portada entre entera
+        html.style.setProperty('--alto-ventana', Math.round(window.innerHeight / (z > 1.01 ? z : 1)) + 'px');
+      }
+      escala();
+      window.addEventListener('resize', escala);
+    })();
+  </script>
+  <script>
     // Un solo lector del scroll para toda la página: en cada cuadro primero se
     // miden todas las posiciones y después se aplican todos los cambios, así el
     // navegador no recalcula el diseño varias veces por cuadro.
@@ -1892,6 +1910,8 @@
       .footer-links a { display: inline-block; padding: 6px 0; margin: -6px 0; }
       .btn-brand, .btn-header { min-height: 44px; }
     }
+    /* Computadora al 125 %: la portada no pasa del alto de la ventana */
+    html.pc-ampliada .hero { height: min(790px, var(--alto-ventana, 790px)); min-height: 560px; }
   </style>
   <link rel="stylesheet" href="intro.css">
   <script>try{if(!sessionStorage.getItem('si-intro-visto')){document.documentElement.classList.add('si-pre','si-lock');setTimeout(function(){if(!document.getElementById('si-intro')&&document.documentElement.classList.contains('si-lock')){document.documentElement.classList.remove('si-pre','si-lock');window.dispatchEvent(new Event('silvestri:intro-fin'))}},6000)}}catch(e){}</script>
